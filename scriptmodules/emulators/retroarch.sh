@@ -20,7 +20,7 @@ function depends_retroarch() {
         'libusb'
         'libxkbcommon'
         'libxml2'
-        'mbedtls2'
+        'mbedtls3'
         'mesa'
         'miniupnpc'
         'openal'
