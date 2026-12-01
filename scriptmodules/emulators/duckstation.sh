@@ -40,8 +40,8 @@ function depends_duckstation() {
 function sources_duckstation() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # # Set Default Config Path(s)
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 
     # Get Latest "gamecontrollerdb.txt" File
     curl -sSL "https://github.com/gabomdq/SDL_GameControllerDB/archive/refs/heads/master.zip" | bsdtar xvf - --strip-components=1 -C "${md_build}"

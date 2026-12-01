@@ -16,7 +16,7 @@ function depends_rpcs3() {
     local depends=(
         'alsa-lib'
         'ccache'
-        'clang14'
+        'clang'
         'cmake'
         'ffmpeg'
         'flatbuffers'

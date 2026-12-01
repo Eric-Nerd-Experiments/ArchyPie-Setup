@@ -52,14 +52,14 @@ function depends_cemu() {
 function sources_cemu() {
     gitPullOrClone
 
-    # Fix 'glslang' & 'cubeb'
-    applyPatch "${md_data}/01_fix_glslang_cubeb_errors.patch"
+    # # Fix 'glslang' & 'cubeb'
+    # applyPatch "${md_data}/01_fix_glslang_cubeb_errors.patch"
 
-    # Use System 'fmt'
-    sed "/FMT_HEADER_ONLY/d" -i "${md_build}/src/Common/precompiled.h"
+    # # Use System 'fmt'
+    # sed "/FMT_HEADER_ONLY/d" -i "${md_build}/src/Common/precompiled.h"
 
-    # Fix 'glm'
-    sed -e "s|glm::glm|glm|g" -i "${md_build}/src/Common/CMakeLists.txt" "${md_build}/src/input/CMakeLists.txt"
+    # # Fix 'glm'
+    # sed -e "s|glm::glm|glm|g" -i "${md_build}/src/Common/CMakeLists.txt" "${md_build}/src/input/CMakeLists.txt"
 
     # Set Default Config Path(s)
     sed -e "s|wxS(\"/.local/share\")) + \"/\" + appName|wxS(\"/ArchyPie/configs/${md_id}\"))|g" -i "${md_build}/src/gui/CemuApp.cpp"

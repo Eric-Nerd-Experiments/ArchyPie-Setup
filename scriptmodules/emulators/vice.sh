@@ -22,7 +22,7 @@ function depends_vice() {
         'dos2unix'
         'ffmpeg4.4'
         'flac'
-        'libjpeg'
+        'libjpeg-turbo'
         'libpcap'
         'libpng'
         'libvorbis'

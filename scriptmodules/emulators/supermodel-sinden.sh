@@ -37,8 +37,8 @@ function depends_supermodel-sinden() {
 function sources_supermodel-sinden() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # # Set Default Config Path(s)
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 }
 
 function build_supermodel-sinden() {

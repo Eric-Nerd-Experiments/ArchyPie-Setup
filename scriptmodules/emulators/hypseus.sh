@@ -41,8 +41,8 @@ function depends_hypseus() {
 function sources_hypseus() {
     gitPullOrClone
 
-    # Fix MPEG2 Build Error
-    applyPatch "${md_data}/01_fix_mpeg2.patch"
+    # # Fix MPEG2 Build Error
+    # applyPatch "${md_data}/01_fix_mpeg2.patch"
 }
 
 function build_hypseus() {

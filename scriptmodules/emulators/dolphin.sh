@@ -33,7 +33,7 @@ function depends_dolphin() {
         'libxml2'
         'lz4'
         'lzo'
-        'mbedtls2'
+        'mbedtls3'
         'miniupnpc'
         'minizip-ng'
         'ninja'

@@ -34,12 +34,6 @@ function sources_caprice32() {
 
     # Set Fullscreen By Default
     sed -e "s|scr_window=1|scr_window=0|g" -i "${md_build}/cap32.cfg"
-
-    downloadAndExtract "http://softpres.org/_media/files:ipflib42_linux-x86_64.tar.gz" "${md_build}/capsimage" --strip-components 1
-
-    # Copy CAPSImg Header Files
-    mkdir -p "${md_build}/src/caps"
-    cp capsimage/include/caps/*.h -t "${md_build}/src/caps"
 }
 
 function build_caprice32() {

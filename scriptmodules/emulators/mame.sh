@@ -60,8 +60,8 @@ function sources_mame() {
     # Use System Libraries
     sed -e "s|\# USE_SYSTEM_LIB|USE_SYSTEM_LIB|g" -i "${md_build}/makefile"
 
-    # Use C++ LUA
-    sed -e "s|ext_lib(\"lua\")|ext_lib(\"lua++\")|g" -i "${md_build}/scripts/src/main.lua" -i "${md_build}/scripts/src/3rdparty.lua"
+    # # Use C++ LUA
+    # sed -e "s|ext_lib(\"lua\")|ext_lib(\"lua++\")|g" -i "${md_build}/scripts/src/main.lua" -i "${md_build}/scripts/src/3rdparty.lua"
 }
 
 function build_mame() {

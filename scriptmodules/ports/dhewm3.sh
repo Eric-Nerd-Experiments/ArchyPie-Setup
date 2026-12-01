@@ -20,7 +20,7 @@ function depends_dhewm3() {
         'clang'
         'cmake'
         'curl'
-        'libjpeg'
+        'libjpeg-turbo'
         'libvorbis'
         'lld'
         'ninja'

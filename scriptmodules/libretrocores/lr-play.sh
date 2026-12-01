@@ -15,7 +15,7 @@ rp_module_flags="!all 64bit"
 function depends_lr-play() {
     local depends=(
         'bzip2'
-        'glang'
+        'clang'
         'glew'
         'glibc'
         'icu'

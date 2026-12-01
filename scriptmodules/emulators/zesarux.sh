@@ -34,7 +34,7 @@ function sources_zesarux() {
     gitPullOrClone
 
     # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 }
 
 function build_zesarux() {

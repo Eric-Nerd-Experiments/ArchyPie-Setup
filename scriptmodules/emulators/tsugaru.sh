@@ -15,7 +15,6 @@ rp_module_flags=""
 function depends_tsugaru() {
     local depends=(
         'cmake'
-        'gcc12'
         'ninja'
         'sdl2'
     )
@@ -34,8 +33,6 @@ function build_tsugaru() {
         -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="gcc-12" \
-        -DCMAKE_CXX_COMPILER="g++-12" \
         -Wno-dev
     ninja -C build clean
     ninja -C build

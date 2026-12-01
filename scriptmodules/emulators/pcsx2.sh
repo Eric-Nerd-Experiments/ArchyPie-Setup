@@ -61,16 +61,16 @@ function depends_pcsx2() {
 function sources_pcsx2() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # # Set Default Config Path(s)
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 
-    # Get 'shaderc' PCSX2 Requires A Custom Build, Ref: https://github.com/PCSX2/pcsx2/wiki/10-Building-on-Linux
-    gitPullOrClone "${md_build}/shaderc" "https://github.com/google/shaderc" "main"
-    applyPatch "${md_data}/02_custom_shaderc.patch"
+    # # Get 'shaderc' PCSX2 Requires A Custom Build, Ref: https://github.com/PCSX2/pcsx2/wiki/10-Building-on-Linux
+    # gitPullOrClone "${md_build}/shaderc" "https://github.com/google/shaderc" "main"
+    # applyPatch "${md_data}/02_custom_shaderc.patch"
 
-    # Get Patches & Compress Them
-    gitPullOrClone "${md_build}/patches" "https://github.com/PCSX2/pcsx2_patches" "main"
-    7z a -r "${md_build}/patches/patches.zip" "${md_build}/patches/patches/."
+    # # Get Patches & Compress Them
+    # gitPullOrClone "${md_build}/patches" "https://github.com/PCSX2/pcsx2_patches" "main"
+    # 7z a -r "${md_build}/patches/patches.zip" "${md_build}/patches/patches/."
 }
 
 function build_pcsx2() {
