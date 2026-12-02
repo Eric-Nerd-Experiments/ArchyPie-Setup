@@ -52,7 +52,6 @@ function sources_retroarch() {
 
 function build_retroarch() {
     local params=(
-        --disable-builtinbearssl \
         --disable-builtinflac \
         --disable-builtinmbedtls \
         --disable-builtinzlib \
