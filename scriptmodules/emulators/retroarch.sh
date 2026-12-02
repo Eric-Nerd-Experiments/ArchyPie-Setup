@@ -51,41 +51,41 @@ function sources_retroarch() {
 }
 
 function build_retroarch() {
-    local params=(
-        --disable-builtinflac \
-        --disable-builtinmbedtls \
-        --disable-builtinzlib \
-        --disable-cg \
-        --disable-discord \
-        --disable-jack \
-        --disable-materialui \
-        --disable-opengl1 \
-        --disable-oss \
-        --disable-qt \
-        --disable-roar \
-        --disable-update_assets \
-        --disable-update_cores \
-        --disable-vg \
-        --enable-sdl2
-    )
-    isPlatform "arm" && params+=('--enable-floathard')
-    isPlatform "gles" && params+=('--enable-opengles')
-    isPlatform "gles3" && params+=('--enable-opengles3')
-    isPlatform "gles31" && params+=('--enable-opengles3_1')
-    isPlatform "gles32" && params+=('--enable-opengles3_2')
-    isPlatform "kms" && params+=('--disable-wayland' '--disable-x11' '--enable-egl' '--enable-kms')
-    isPlatform "mali" && params+=('--enable-mali_fbdev')
-    isPlatform "neon" && params+=('--enable-neon')
-    isPlatform "rpi" && params+=('--disable-videocore')
-    isPlatform "x11" && params+=('--enable-wayland' '--enable-x11')
+    # local params=(
+        # --disable-builtinflac \
+        # --disable-builtinmbedtls \
+        # --disable-builtinzlib \
+        # --disable-cg \
+        # --disable-discord \
+        # --disable-jack \
+        # --disable-materialui \
+        # --disable-opengl1 \
+        # --disable-oss \
+        # --disable-qt \
+        # --disable-roar \
+        # --disable-update_assets \
+        # --disable-update_cores \
+        # --disable-vg \
+        # --enable-sdl2
+    # )
+    # isPlatform "arm" && params+=('--enable-floathard')
+    # isPlatform "gles" && params+=('--enable-opengles')
+    # isPlatform "gles3" && params+=('--enable-opengles3')
+    # isPlatform "gles31" && params+=('--enable-opengles3_1')
+    # isPlatform "gles32" && params+=('--enable-opengles3_2')
+    # isPlatform "kms" && params+=('--disable-wayland' '--disable-x11' '--enable-egl' '--enable-kms')
+    # isPlatform "mali" && params+=('--enable-mali_fbdev')
+    # isPlatform "neon" && params+=('--enable-neon')
+    # isPlatform "rpi" && params+=('--disable-videocore')
+    # isPlatform "x11" && params+=('--enable-wayland' '--enable-x11')
 
-    if isPlatform "vulkan"; then
-        params+=('--enable-vulkan')
-    else
-        params+=('--disable-vulkan')
-    fi
+    # if isPlatform "vulkan"; then
+        # params+=('--enable-vulkan')
+    # else
+        # params+=('--disable-vulkan')
+    # fi
 
-    ./configure --prefix="${md_inst}" "${params[@]}"
+    ./configure --prefix="${md_inst}" 
     make clean
     make
     md_ret_require="${md_build}/${md_id}"
