@@ -71,21 +71,21 @@ function build_mame() {
         rpSwap on 8192
     fi
 
-    local params=(
-        'LTO=0'
-        'NOWERROR=1'
-        'OVERRIDE_CC=clang'
-        'OVERRIDE_CXX=clang++'
-        'PYTHON_EXECUTABLE=python'
-        'STRIP_SYMBOLS=1'
-        'SYMBOLS=0'
-        'USE_QTDEBUG=0'
-    )
-    isPlatform "kms" && params+=('NO_X11=1')
-    isPlatform "x11" && params+=('USE_WAYLAND=1')
+    # local params=(
+        # 'LTO=0'
+        # 'NOWERROR=1'
+        # 'OVERRIDE_CC=clang'
+        # 'OVERRIDE_CXX=clang++'
+        # 'PYTHON_EXECUTABLE=python'
+        # 'STRIP_SYMBOLS=1'
+        # 'SYMBOLS=0'
+        # 'USE_QTDEBUG=0'
+    # )
+    # isPlatform "kms" && params+=('NO_X11=1')
+    # isPlatform "x11" && params+=('USE_WAYLAND=1')
 
     make clean
-    LDFLAGS+=" -fuse-ld=lld" make "${params[@]}"
+    LDFLAGS+=" -fuse-ld=lld" make 
 
     rpSwap off
 
