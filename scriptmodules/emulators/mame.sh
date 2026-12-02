@@ -54,14 +54,14 @@ function depends_mame() {
 function sources_mame() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    sed -e "s|# SDL_INI_PATH = .;\$HOME/.mame/;ini;|SDL_INI_PATH = ~/ArchyPie/configs/${md_id}/|g" -i "${md_build}/makefile"
+    # # Set Default Config Path(s)
+    # sed -e "s|# SDL_INI_PATH = .;\$HOME/.mame/;ini;|SDL_INI_PATH = ~/ArchyPie/configs/${md_id}/|g" -i "${md_build}/makefile"
 
-    # Use System Libraries
-    sed -e "s|\# USE_SYSTEM_LIB|USE_SYSTEM_LIB|g" -i "${md_build}/makefile"
+    # # Use System Libraries
+    # sed -e "s|\# USE_SYSTEM_LIB|USE_SYSTEM_LIB|g" -i "${md_build}/makefile"
 
-    # # Use C++ LUA
-    # sed -e "s|ext_lib(\"lua\")|ext_lib(\"lua++\")|g" -i "${md_build}/scripts/src/main.lua" -i "${md_build}/scripts/src/3rdparty.lua"
+    # # # Use C++ LUA
+    # # sed -e "s|ext_lib(\"lua\")|ext_lib(\"lua++\")|g" -i "${md_build}/scripts/src/main.lua" -i "${md_build}/scripts/src/3rdparty.lua"
 }
 
 function build_mame() {
@@ -85,7 +85,7 @@ function build_mame() {
     # isPlatform "x11" && params+=('USE_WAYLAND=1')
 
     make clean
-    LDFLAGS+=" -fuse-ld=lld" make 
+    make 
 
     rpSwap off
 
