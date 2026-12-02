@@ -47,7 +47,7 @@ function sources_retroarch() {
     gitPullOrClone
 
     # Adds Default RetroPie Behaviour For Shaders & Saves
-    applyPatch "${md_data}/01_retropie_fixes.patch"
+   # applyPatch "${md_data}/01_retropie_fixes.patch"
 }
 
 function build_retroarch() {
