@@ -56,10 +56,10 @@ function sources_dolphin() {
     gitPullOrClone
 
     # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+   # applyPatch "${md_data}/01_set_default_config_path.patch"
 
     # Fix MiniZip Name
-    sed -e "s|\"minizip>=4.0.4\"|\"minizip-ng>=4.0.4\"|g" -i "${md_build}/CMakeLists.txt"
+   # sed -e "s|\"minizip>=4.0.4\"|\"minizip-ng>=4.0.4\"|g" -i "${md_build}/CMakeLists.txt"
 }
 
 function build_dolphin() {
