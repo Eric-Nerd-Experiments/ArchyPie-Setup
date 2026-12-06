@@ -16,7 +16,7 @@ function depends_rpcs3() {
     local depends=(
         'alsa-lib'
         'ccache'
-        'clang14'
+        'clang'
         'cmake'
         'ffmpeg'
         'flatbuffers'
@@ -63,8 +63,8 @@ function build_rpcs3() {
         -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="/usr/lib/llvm14/bin/clang" \
-        -DCMAKE_CXX_COMPILER="/usr/lib/llvm14/bin/clang++" \
+        -DCMAKE_C_COMPILER="clang" \
+        -DCMAKE_CXX_COMPILER="clang++" \
         -DDISABLE_LTO="ON" \
         -DUSE_SYSTEM_CURL="ON" \
         -DUSE_SYSTEM_FFMPEG="ON" \

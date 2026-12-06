@@ -26,8 +26,8 @@ function depends_opentyrian() {
 function sources_opentyrian() {
     gitPullOrClone
 
-    # Set Config Path & Fullscreen
-    applyPatch "${md_data}/01_set_default_config_path_fullscreen.patch"
+    # # Set Config Path & Fullscreen
+    # applyPatch "${md_data}/01_set_default_config_path_fullscreen.patch"
 }
 
 function build_opentyrian() {

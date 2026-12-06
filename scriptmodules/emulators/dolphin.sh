@@ -33,7 +33,7 @@ function depends_dolphin() {
         'libxml2'
         'lz4'
         'lzo'
-        'mbedtls2'
+        'mbedtls3'
         'miniupnpc'
         'minizip-ng'
         'ninja'
@@ -56,10 +56,10 @@ function sources_dolphin() {
     gitPullOrClone
 
     # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 
-    # Fix MiniZip Name
-    sed -e "s|\"minizip>=4.0.4\"|\"minizip-ng>=4.0.4\"|g" -i "${md_build}/CMakeLists.txt"
+    # # Fix MiniZip Name
+    # sed -e "s|\"minizip>=4.0.4\"|\"minizip-ng>=4.0.4\"|g" -i "${md_build}/CMakeLists.txt"
 }
 
 function build_dolphin() {
@@ -67,6 +67,7 @@ function build_dolphin() {
     cmake . \
         -B"build" \
         -G"Ninja" \
+		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_C_COMPILER="clang" \

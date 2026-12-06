@@ -30,6 +30,7 @@ function depends_ags() {
         'ninja'
         'sdl2_mixer'
         'sdl2'
+		'miniz'
     )
     getDepends "${depends[@]}"
 }

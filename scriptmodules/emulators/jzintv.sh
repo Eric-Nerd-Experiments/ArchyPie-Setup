@@ -36,8 +36,7 @@ function sources_jzintv() {
     echo "SVN_REV := $(echo ${md_repo_url} | grep -o -P '[\d]{8}')" > buildcfg/90-src_releasedate.mak
     sed -i.zip-dist "s/SVN Revision/Releasedate/" svn_revision.c
 
-    # 'aarch64' Does Not Include 'sys/io.h' But It's Not Needed So Remove
-    grep -rl "include.*sys/io.h" | xargs sed -i "/include.*sys\/io.h/d"
+    applyPatch "${md_data}/jzintv.patch"
 
     # Remove Shipped Binaries & Libraries
     rm -rf ../bin

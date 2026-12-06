@@ -19,7 +19,7 @@ function depends_ecwolf() {
         'cmake'
         'flac'
         'fluidsynth'
-        'libjpeg'
+        'libjpeg-turbo'
         'libmodplug'
         'libvorbis'
         'lld'

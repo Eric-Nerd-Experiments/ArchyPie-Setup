@@ -38,7 +38,7 @@ function sources_corsixth() {
     gitPullOrClone
 
     # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 
     # Set Fullscreen By Default
     sed -e "s|fullscreen = false,|fullscreen = true,|g" -i "${md_build}/CorsixTH/Lua/config_finder.lua"
@@ -51,6 +51,7 @@ function build_corsixth() {
     cmake . \
         -B"build" \
         -G"Ninja" \
+		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="${md_inst}" \

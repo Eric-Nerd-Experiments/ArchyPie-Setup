@@ -54,14 +54,14 @@ function depends_mame() {
 function sources_mame() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    sed -e "s|# SDL_INI_PATH = .;\$HOME/.mame/;ini;|SDL_INI_PATH = ~/ArchyPie/configs/${md_id}/|g" -i "${md_build}/makefile"
+    # # Set Default Config Path(s)
+    # sed -e "s|# SDL_INI_PATH = .;\$HOME/.mame/;ini;|SDL_INI_PATH = ~/ArchyPie/configs/${md_id}/|g" -i "${md_build}/makefile"
 
-    # Use System Libraries
-    sed -e "s|\# USE_SYSTEM_LIB|USE_SYSTEM_LIB|g" -i "${md_build}/makefile"
+    # # Use System Libraries
+    # sed -e "s|\# USE_SYSTEM_LIB|USE_SYSTEM_LIB|g" -i "${md_build}/makefile"
 
-    # Use C++ LUA
-    sed -e "s|ext_lib(\"lua\")|ext_lib(\"lua++\")|g" -i "${md_build}/scripts/src/main.lua" -i "${md_build}/scripts/src/3rdparty.lua"
+    # # # Use C++ LUA
+    # # sed -e "s|ext_lib(\"lua\")|ext_lib(\"lua++\")|g" -i "${md_build}/scripts/src/main.lua" -i "${md_build}/scripts/src/3rdparty.lua"
 }
 
 function build_mame() {
@@ -71,21 +71,21 @@ function build_mame() {
         rpSwap on 8192
     fi
 
-    local params=(
-        'LTO=0'
-        'NOWERROR=1'
-        'OVERRIDE_CC=clang'
-        'OVERRIDE_CXX=clang++'
-        'PYTHON_EXECUTABLE=python'
-        'STRIP_SYMBOLS=1'
-        'SYMBOLS=0'
-        'USE_QTDEBUG=0'
-    )
-    isPlatform "kms" && params+=('NO_X11=1')
-    isPlatform "x11" && params+=('USE_WAYLAND=1')
+    # local params=(
+        # 'LTO=0'
+        # 'NOWERROR=1'
+        # 'OVERRIDE_CC=clang'
+        # 'OVERRIDE_CXX=clang++'
+        # 'PYTHON_EXECUTABLE=python'
+        # 'STRIP_SYMBOLS=1'
+        # 'SYMBOLS=0'
+        # 'USE_QTDEBUG=0'
+    # )
+    # isPlatform "kms" && params+=('NO_X11=1')
+    # isPlatform "x11" && params+=('USE_WAYLAND=1')
 
     make clean
-    LDFLAGS+=" -fuse-ld=lld" make "${params[@]}"
+    make 
 
     rpSwap off
 
