@@ -42,25 +42,8 @@ function build_devilutionx() {
     local ver
     ver="$(_get_branch_devilutionx)"
 
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DBUILD_TESTING="OFF" \
-        -DDEVILUTIONX_SYSTEM_LIBFMT="ON" \
-        -DDEVILUTIONX_SYSTEM_LIBSODIUM="ON" \
-        -DPIE="ON" \
-        -DVERSION_NUM="${ver}" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
+    cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release
+    cmake --build build -j $(getconf _NPROCESSORS_ONLN)
     md_ret_require="${md_build}/build/${md_id}"
 }
 
