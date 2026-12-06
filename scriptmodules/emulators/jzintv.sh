@@ -8,7 +8,7 @@ rp_module_id="jzintv"
 rp_module_desc="jzIntv: Mattel Electronics Intellivision Emulator"
 rp_module_help="ROM Extensions: .bin .int .rom\n\nCopy Intellivision ROMs To: ${romdir}/intellivision\n\nCopy BIOS Files:\n\nexec.bin\n\ngrom.bin\n\nTo: ${biosdir}/intellivision"
 rp_module_licence="GPL2 http://spatula-city.org/%7Eim14u2c/intv"
-rp_module_repo="git https://github.com/Eric-Nerd-Experiments/jzintv.git"
+rp_module_repo="git https://github.com/Eric-Nerd-Experiments/jzintv.git main"
 rp_module_section="opt"
 rp_module_flags=""
 
