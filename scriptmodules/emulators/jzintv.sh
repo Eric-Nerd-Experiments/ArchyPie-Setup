@@ -24,8 +24,8 @@ function depends_jzintv() {
 function sources_jzintv() {
    gitPullOrClone
 
-    # jzintv-YYYYMMDD/ --> jzintv/
-    mv "${md_id}"-[0-9]* "${md_id}"
+    # # jzintv-YYYYMMDD/ --> jzintv/
+    # mv "${md_id}"-[0-9]* "${md_id}"
 
     cd "${md_id}/src" || exit
 
