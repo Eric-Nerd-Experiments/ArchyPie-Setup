@@ -8,7 +8,7 @@ rp_module_id="jzintv"
 rp_module_desc="jzIntv: Mattel Electronics Intellivision Emulator"
 rp_module_help="ROM Extensions: .bin .int .rom\n\nCopy Intellivision ROMs To: ${romdir}/intellivision\n\nCopy BIOS Files:\n\nexec.bin\n\ngrom.bin\n\nTo: ${biosdir}/intellivision"
 rp_module_licence="GPL2 http://spatula-city.org/%7Eim14u2c/intv"
-rp_module_repo="git https://github.com/Eric-Nerd-Experiments/jzintv.git main"
+rp_module_repo="file https://github.com/Eric-Nerd-Experiments/zips/raw/refs/heads/main/jzintv-20200712-src.zip"
 rp_module_section="opt"
 rp_module_flags=""
 
@@ -22,10 +22,12 @@ function depends_jzintv() {
 }
 
 function sources_jzintv() {
-   gitPullOrClone
+    rm -rf "${md_build}/${md_id}"
 
-    # # jzintv-YYYYMMDD/ --> jzintv/
-    # mv "${md_id}"-[0-9]* "${md_id}"
+    downloadAndExtract "${md_repo_url}" "${md_build}"
+
+    # jzintv-YYYYMMDD/ --> jzintv/
+    mv "${md_id}"-[0-9]* "${md_id}"
 
     cd "${md_id}/src" || exit
 
