@@ -32,10 +32,7 @@ function sources_lr-mupen64plus-next() {
 function build_lr-mupen64plus-next() {
     local params=(
         'CORE_NAME=mupen64plus-next'
-        'SYSTEM_LIBPNG=1'
-        'SYSTEM_MINIZIP=1'
-        'SYSTEM_XXHASH=1'
-        'SYSTEM_ZLIB=1'
+        
     )
 
     if isPlatform "arm"; then

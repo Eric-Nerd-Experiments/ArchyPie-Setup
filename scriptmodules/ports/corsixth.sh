@@ -30,6 +30,7 @@ function depends_corsixth() {
         'sdl2_mixer'
         'sdl2'
         'timidity++'
+		'rtmidi'
     )
     getDepends "${depends[@]}"
 }

@@ -12,7 +12,7 @@ rp_module_repo="git https://github.com/libretro/parallel-n64 master"
 rp_module_section="exp x86=main"
 
 function depends_lr-parallel-n64() {
-    local depends=('mesa')
+    local depends=('mesa' 'nasm')
     getDepends "${depends[@]}"
 }
 

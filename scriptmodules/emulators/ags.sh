@@ -31,6 +31,7 @@ function depends_ags() {
         'sdl2_mixer'
         'sdl2'
 		'miniz'
+		'tinyxml2'
     )
     getDepends "${depends[@]}"
 }

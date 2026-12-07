@@ -32,6 +32,7 @@ function depends_lincity-ng() {
         'sdl2'
         'xz'
         'zlib'
+		'libxml++-5.0'
     )
     getDepends "${depends[@]}"
 }
