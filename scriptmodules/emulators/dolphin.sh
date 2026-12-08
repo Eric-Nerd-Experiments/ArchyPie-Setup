@@ -83,6 +83,7 @@ function build_dolphin() {
         -DUSE_DISCORD_PRESENCE="OFF" \
         -DUSE_SYSTEM_LIBMGBA="OFF" \
         -DUSE_SYSTEM_LIBS="ON" \
+		-DUSE_SYSTEM_MBEDTLS=OFF \
         -Wno-dev
     ninja -C build clean
     ninja -C build

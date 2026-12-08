@@ -47,6 +47,8 @@ function build_lr-dolphin() {
         -DENABLE_TESTS="OFF" \
         -DLIBRETRO="ON" \
         -DUSE_DISCORD_PRESENCE="OFF" \
+		-DUSE_SYSTEM_MBEDTLS=OFF \
+		-DUSE_SYSTEM_LIBMGBA=OFF \
         -Wno-dev
     ninja -C build clean
     ninja -C build
