@@ -31,18 +31,10 @@ function sources_mutsu() {
 }
 
 function build_mutsu() {
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -S"src" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="gcc" \
-        -DCMAKE_CXX_COMPILER="g++" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
+    mkdir build
+	cd build
+	cmake ../src
+    cmake --build . --config Release
 
     md_ret_require=("build/main_cui/Mutsu_CUI")
 }
