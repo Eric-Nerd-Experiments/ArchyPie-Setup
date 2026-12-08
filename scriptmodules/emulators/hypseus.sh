@@ -52,7 +52,7 @@ function build_hypseus() {
     make
     rpSwap off
 
-    cp "build/${md_id}" "${md_id}.bin"
+    cp cp hypseus ../hypseus.bin
     md_ret_require="${md_build}/${md_id}.bin"
 }
 
