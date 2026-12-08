@@ -36,11 +36,11 @@ function build_lr-hatari() {
     cmake -DENABLE_LIBRETRO=ON
 	make
 
-    md_ret_require="${md_build}/hatari_libretro.so"
+    md_ret_require="${md_build}/src/hatari_libretro.so"
 }
 
 function install_lr-hatari() {
-    md_ret_files=('hatari_libretro.so')
+    md_ret_files=('/src/hatari_libretro.so')
 
     # Install: CapsImg Library
     mkdir "${md_inst}/lib"
