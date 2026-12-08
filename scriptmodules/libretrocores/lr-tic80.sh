@@ -45,13 +45,14 @@ function build_lr-tic80() {
         -Wno-dev
     ninja -C build clean
     ninja -C build
-    md_ret_require="${md_build}/build/lib/tic80_libretro.so"
+    md_ret_require="${md_build}/build/bin/tic80_libretro.so"
 }
 
 
 function install_lr-tic80() {
     md_ret_files=(
-        'build/lib/tic80_libretro.so'
+        'build/bin/tic80_libretro.so'
+		'build/bin/lua.so'
         'LICENSE'
     )
 }
