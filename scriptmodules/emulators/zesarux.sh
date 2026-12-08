@@ -48,6 +48,8 @@ function build_zesarux() {
     ! isPlatform "x11" && params+=(--disable-pulse)
 
     cd src || exit
+	export CFLAGS+=" -Wno-error=implicit-function-declaration"
+	export CXXFLAGS+=" -Wno-error=implicit-function-declaration"
     ./configure \
         --prefix "${md_inst}" \
         --enable-sdl2 \
