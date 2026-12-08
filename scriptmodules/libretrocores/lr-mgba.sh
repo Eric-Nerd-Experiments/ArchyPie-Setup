@@ -17,15 +17,19 @@ function sources_lr-mgba() {
 }
 
 function build_lr-mgba() {
-    make -f Makefile.libretro clean
-    make -f Makefile.libretro
-    md_ret_require="${md_build}/mgba_libretro.so"
+    rm -fr build && mkdir build
+    cd build
+    cmake -S "$md_build" -DBUILD_LIBRETRO=ON -DCMAKE_BUILD_TYPE=Release -DLIBMGBA_ONLY=ON
+    make
+    md_ret_require="${md_build}/build/mgba_libretro.so"
 }
 
 function install_lr-mgba() {
     md_ret_files=(
+	    'CHANGES'
         'LICENSE'
-        'mgba_libretro.so'
+		'README.md'
+        'build/mgba_libretro.so'
     )
 }
 

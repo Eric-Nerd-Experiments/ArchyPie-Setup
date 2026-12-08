@@ -8,13 +8,9 @@ rp_module_id="ppsspp"
 rp_module_desc="PPSSPP: Sony PlayStation Portable Emulator"
 rp_module_help="ROM Extensions: .chd .cso .elf .iso .pbp .prx\n\nCopy PlayStation Portable ROMs To: ${romdir}/psp"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/hrydgard/ppsspp/master/LICENSE.TXT"
-rp_module_repo="git https://github.com/hrydgard/ppsspp :_get_branch_ppsspp"
+rp_module_repo="git https://github.com/hrydgard/ppsspp"
 rp_module_section="opt"
 rp_module_flags="all"
-
-function _get_branch_ppsspp() {
-    echo "v1.18.1"
-}
 
 function depends_ppsspp() {
     local depends=(
@@ -63,38 +59,17 @@ function build_ppsspp() {
     fi
 
     cmake . \
-        -B"build" \
-        -G"Ninja" \
-		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_LINKER_TYPE="LLD" \
-        -DBUILD_TESTING="OFF" \
-        -DENABLE_CTEST="OFF" \
-        -DHEADLESS="OFF" \
-        -DUSE_DISCORD="OFF" \
-        -DUSE_FFMPEG="ON" \
-        -DUSE_SYSTEM_FFMPEG="OFF" \
-        -DUSE_SYSTEM_LIBPNG="ON" \
-        -DUSE_SYSTEM_LIBZIP="ON" \
-        -DUSE_SYSTEM_MINIUPNPC="ON" \
-        -DUSE_SYSTEM_SNAPPY="ON" \
-        -DUSE_SYSTEM_ZSTD="ON" \
-        -DUSING_QT_UI="OFF" \
-        "${params[@]}" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
-    md_ret_require="${md_build}/build/${binary}"
+              "${params[@]}" \
+
+   make clean
+    make
+    md_ret_require="${md_build}/${binary}"
 }
 
 function install_ppsspp() {
     md_ret_files=(
-        'build/assets'
-        'build/PPSSPPSDL'
+        'assets'
+        'PPSSPPSDL'
     )
 }
 

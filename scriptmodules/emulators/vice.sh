@@ -68,7 +68,7 @@ function build_vice() {
     ./configure --prefix="${md_inst}" "${params[@]}"
     make clean
     make
-    md_ret_require="${md_build}/${md_id}/src/x64"
+    md_ret_require="${md_build}/${md_id}/vice/src/x64"
 }
 
 function install_vice() {

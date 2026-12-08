@@ -8,13 +8,10 @@ rp_module_id="lr-ppsspp"
 rp_module_desc="Sony PlayStation Portable Libretro Core"
 rp_module_help="ROM Extensions: .chd .cso .elf .iso .pbp .prx\n\nCopy PlayStation Portable ROMs To: ${romdir}/psp"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/hrydgard/ppsspp/master/LICENSE.TXT"
-rp_module_repo="git https://github.com/hrydgard/ppsspp :_get_branch_lr-ppsspp"
+rp_module_repo="git https://github.com/hrydgard/ppsspp"
 rp_module_section="opt"
 rp_module_flags="all"
 
-function _get_branch_lr-ppsspp() {
-    _get_branch_ppsspp
-}
 
 function depends_lr-ppsspp() {
     depends_ppsspp
@@ -33,8 +30,8 @@ function build_lr-ppsspp() {
 
 function install_lr-ppsspp() {
     md_ret_files=(
-        'build/assets'
-        'build/lib/ppsspp_libretro.so'
+        '/assets'
+        '/lib/ppsspp_libretro.so'
     )
 }
 
