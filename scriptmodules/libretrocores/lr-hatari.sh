@@ -8,7 +8,7 @@ rp_module_id="lr-hatari"
 rp_module_desc="Atari ST, STE, TT & Falcon Libretro Core"
 rp_module_help="ROM Extensions: .dim .ipf .m3u .msa .st .stx .zip\n\nCopy Atari ST Games To: ${romdir}/atarist\n\nCopy Atari ST BIOS File: tos.img To: ${biosdir}/atarist"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/libretro/hatari/master/gpl.txt"
-rp_module_repo="git https://github.com/libretro/hatari master"
+rp_module_repo="git https://github.com/libretro/hatari"
 rp_module_section="exp"
 
 function depends_lr-hatari() {
@@ -18,8 +18,8 @@ function depends_lr-hatari() {
 function sources_lr-hatari() {
     gitPullOrClone
 
-    # Add CapsImg Support
-    applyPatch "${md_data}/01_add_capsimage.patch"
+    # # Add CapsImg Support
+    # applyPatch "${md_data}/01_add_capsimage.patch"
 
     # Set Default Config Path(s)
     sed -e "s|#define HATARI_HOME_DIR \".hatari\"|#define HATARI_HOME_DIR \"ArchyPie/configs/${md_id}\"|g" -i "${md_build}/src/paths.c"
