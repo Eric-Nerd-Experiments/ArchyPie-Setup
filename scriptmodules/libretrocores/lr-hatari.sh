@@ -31,10 +31,10 @@ function build_lr-hatari() {
     _build_capsimage_hatari
 
     cd "${md_build}" || exit
-    make -f Makefile.libretro clean
     CFLAGS+=" -D__cdecl='' -I\"${md_build}/src/includes/caps\" -DHAVE_CAPSIMAGE=1 -DCAPSIMAGE_VERSION=5" \
     CAPSIMG_LDFLAGS="-L./lib -l:libcapsimage.so.5" \
-    make -f Makefile.libretro
+    cmake -DENABLE_LIBRETRO=ON
+	make
 
     md_ret_require="${md_build}/hatari_libretro.so"
 }
