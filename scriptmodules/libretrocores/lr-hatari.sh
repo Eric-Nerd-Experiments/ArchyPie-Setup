@@ -8,7 +8,7 @@ rp_module_id="lr-hatari"
 rp_module_desc="Atari ST, STE, TT & Falcon Libretro Core"
 rp_module_help="ROM Extensions: .dim .ipf .m3u .msa .st .stx .zip\n\nCopy Atari ST Games To: ${romdir}/atarist\n\nCopy Atari ST BIOS File: tos.img To: ${biosdir}/atarist"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/libretro/hatari/master/gpl.txt"
-rp_module_repo="git https://github.com/libretro/hatari"
+rp_module_repo="git https://github.com/libretro/hatari main"
 rp_module_section="exp"
 
 function depends_lr-hatari() {
