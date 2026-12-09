@@ -35,8 +35,8 @@ function sources_ioquake3() {
 }
 
 function build_ioquake3() {
-    make clean
-    make COPYDIR="${md_inst}" USE_INTERNAL_LIBS=0 DEFAULT_BASEDIR="${romdir}/ports/quake3"
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build --clean-first
     md_ret_require="${md_build}/build/release-linux-$(_arch_${md_id})/${md_id}.$(_arch_${md_id})"
 }
 
