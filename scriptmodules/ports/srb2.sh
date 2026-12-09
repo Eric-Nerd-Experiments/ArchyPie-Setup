@@ -76,9 +76,8 @@ function install_srb2() {
     branch="$(_get_branch_srb2)"
 
     md_ret_files=(
-        'assets/installer/music.dta'
-        'assets/installer/patch.pk3'
-        'assets/installer/player.dta'
+        'assets/installer/music.pk3'
+        'assets/installer/characters.dta'
         'assets/installer/srb2.pk3'
         'assets/installer/zones.pk3'
         'assets/README.txt'

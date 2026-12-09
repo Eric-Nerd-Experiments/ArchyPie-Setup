@@ -70,7 +70,7 @@ function build_solarus() {
         -Wno-dev
     ninja -C build clean
     ninja -C build
-    md_ret_require=("${md_build}/build/${md_id}-run")
+    md_ret_require=("${md_build}/build/cli/${md_id}-run")
 }
 
 function install_solarus() {

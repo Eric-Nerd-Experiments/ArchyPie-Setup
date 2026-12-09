@@ -47,22 +47,9 @@ function sources_rigelengine() {
 function build_rigelengine() {
     isPlatform "arm" && params+=('-DUSE_GL_ES=ON')
 
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        "${params[@]}" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
+    mkdir build
+    cd build
+    cmake ..
     md_ret_require="${md_build}/build/src/RigelEngine"
 }
 
