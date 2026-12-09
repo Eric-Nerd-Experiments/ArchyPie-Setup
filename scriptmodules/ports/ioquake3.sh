@@ -37,7 +37,7 @@ function sources_ioquake3() {
 function build_ioquake3() {
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
     cmake --build build --clean-first
-    md_ret_require="${md_build}/build/release/ioquake3"
+    md_ret_require="${md_build}/build/Release/ioquake3"
 }
 
 function _arch_ioquake3() {
@@ -46,10 +46,10 @@ function _arch_ioquake3() {
 
 function install_ioquake3() {
     md_ret_files=(
-        "${md_build}/build/release/ioq3ded"
-        "${md_build}/build/release/ioquake3"
-        "${md_build}/build/release/renderer_opengl1.so"
-        "${md_build}/build/release/renderer_opengl2.so"
+        "${md_build}/build/Release/ioq3ded"
+        "${md_build}/build/Release/ioquake3"
+        "${md_build}/build/Release/renderer_opengl1.so"
+        "${md_build}/build/Release/renderer_opengl2.so"
     )
 }
 
