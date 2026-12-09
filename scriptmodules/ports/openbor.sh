@@ -40,7 +40,7 @@ function build_openbor() {
     cd "${md_build}/engine" || exit
     chmod u+x ./version.sh
     ./version.sh
-    ./build-all.sh 4
+    ../build-all.sh 4
 
     md_ret_require="${md_build}/engine/releases/LINUX/OpenBOR/OpenBOR"
 }
