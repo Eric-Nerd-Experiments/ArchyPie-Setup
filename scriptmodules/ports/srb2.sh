@@ -77,7 +77,7 @@ function install_srb2() {
 
     md_ret_files=(
         'assets/installer/music.pk3'
-        'assets/installer/characters.dta'
+        'assets/installer/characters.pk3'
         'assets/installer/srb2.pk3'
         'assets/installer/zones.pk3'
         'assets/README.txt'

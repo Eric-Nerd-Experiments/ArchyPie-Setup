@@ -49,7 +49,7 @@ function build_rigelengine() {
 
     mkdir build
     cd build
-    cmake ..
+    cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
     md_ret_require="${md_build}/build/src/RigelEngine"
 }
 
