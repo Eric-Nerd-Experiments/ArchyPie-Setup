@@ -46,10 +46,10 @@ function _arch_ioquake3() {
 
 function install_ioquake3() {
     md_ret_files=(
-        "Release/ioq3ded"
-        "Release/ioquake3"
-        "Release/renderer_opengl1.so"
-        "Release/renderer_opengl2.so"
+        "/build/Release/ioq3ded"
+        "/build/Release/ioquake3"
+        "/build/Release/renderer_opengl1.so"
+        "/build/Release/renderer_opengl2.so"
     )
 }
 
