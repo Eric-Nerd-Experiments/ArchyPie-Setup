@@ -8,13 +8,10 @@ rp_module_id="rigelengine"
 rp_module_desc="RigelEngine: Duke Nukem II Source Port"
 rp_module_help="Copy NUKEM2.CMP, NUKEM2.F1, NUKEM2.F2, NUKEM2.F3, NUKEM2.F4, NUKEM2.F5 To: ${romdir}/duke2"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/lethal-guitar/RigelEngine/master/LICENSE.md"
-rp_module_repo="git https://github.com/lethal-guitar/RigelEngine :_get_branch_rigelengine"
+rp_module_repo="git https://github.com/lethal-guitar/RigelEngine.git"
 rp_module_section="exp"
 rp_module_flags=""
 
-function _get_branch_rigelengine() {
-    download "https://api.github.com/repos/lethal-guitar/RigelEngine/releases/latest" - | grep -m 1 tag_name | cut -d\" -f4
-}
 
 function depends_rigelengine() {
     local depends=(
