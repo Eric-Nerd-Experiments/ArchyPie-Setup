@@ -58,9 +58,11 @@ function sources_raze() {
 }
 
 function build_raze() {
- 
+    mkdir build
+	cd build
+	cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
     make
-    md_ret_require="${md_build}/${md_id}"
+    md_ret_require="${md_build}${md_id}"
 }
 
 function install_raze() {
