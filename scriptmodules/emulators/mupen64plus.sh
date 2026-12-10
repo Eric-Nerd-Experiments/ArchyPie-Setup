@@ -186,26 +186,14 @@ function build_mupen64plus() {
     isPlatform "neon" && params+=("-DNEON_OPT=ON")
     isPlatform "x86" && params+=("-DCRC_OPT=ON")
 
-    cmake . \
-        -B"GLideN64/build" \
-        -G"Ninja" \
-        -S"GLideN64/src" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        "${params[@]}" \
-        -Wno-dev
-    ninja -C GLideN64/build clean
-    ninja -C GLideN64/build
+    cmake "${params[@]}" ../../src/
+    make
+    popd
 
     rpSwap off
 
     md_ret_require=(
-        'GLideN64/build/plugin/Release/mupen64plus-video-GLideN64.so'
+        'GLideN64/projects/cmake/plugin/Release/mupen64plus-video-GLideN64.so'
         'mupen64plus-audio-sdl/projects/unix/mupen64plus-audio-sdl.so'
         'mupen64plus-core/projects/unix/libmupen64plus.so.2.0.0'
         'mupen64plus-input-sdl/projects/unix/mupen64plus-input-sdl.so'
