@@ -150,6 +150,7 @@ function sources_mupen64plus() {
 
     # Set Default Config Path(s)
     applyPatch "${md_data}/01_set_default_config_path.patch"
+	sed -i 's/zstd::libzstd_static/zstd::libzstd_shared/g' GLideN64/src/GLideNHQ/CMakeLists.txt
 }
 
 function build_mupen64plus() {
