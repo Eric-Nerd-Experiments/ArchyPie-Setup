@@ -178,6 +178,7 @@ function build_mupen64plus() {
 
     # Build GLideN64
     echo "***Building GLideN64***"
+	pushd "${md_build}/GLideN64/projects/cmake"
 
     params=("-DMUPENPLUSAPI=ON" "-DVEC4_OPT=ON" "-DUSE_SYSTEM_LIBS=ON")
     isPlatform "armv8" && params+=("-DCRC_ARMV8=ON")
@@ -231,7 +232,7 @@ function install_mupen64plus() {
         fi
     done
     cp "${md_build}/GLideN64/ini/GLideN64.custom.ini" "${md_inst}/share/mupen64plus"
-    cp "${md_build}/GLideN64/build/plugin/Release/mupen64plus-video-GLideN64.so" "${md_inst}/lib/mupen64plus"
+    cp "${md_build}/GLideN64/projects/cmake/plugin/Release/mupen64plus-video-GLideN64.so" "${md_inst}/lib/mupen64plus"
     cp "${md_build}/GLideN64_config_version.ini" "${md_inst}/share/mupen64plus"
     # Remove Default 'InputAutoCfg.ini', 'inputconfigscript' Writes A Clean File
     rm -f "${md_inst}/share/mupen64plus/InputAutoCfg.ini"
