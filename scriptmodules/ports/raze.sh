@@ -34,22 +34,22 @@ function depends_raze() {
     )
     getDepends "${depends[@]}"
 }
-function _sources_zmusic() {
+# function _sources_zmusic() {
     
-    gitPullOrClone "${md_build}/zmusic" "https://github.com/coelckers/ZMusic.git"
+    # gitPullOrClone "${md_build}/zmusic" "https://github.com/coelckers/ZMusic.git"
 
-    # Fix Soundfonts Path
-    sed -e "s|/sounds/sf2|/soundfonts|g" -i "${md_build}/zmusic/source/mididevices/music_fluidsynth_mididevice.cpp"
-}
+    # # Fix Soundfonts Path
+    # sed -e "s|/sounds/sf2|/soundfonts|g" -i "${md_build}/zmusic/source/mididevices/music_fluidsynth_mididevice.cpp"
+# }
 
-function _build_zmusic() {
-    mkdir build
-    cd build
-    cmake -DCMAKE_BUILD_TYPE=Release ..
-    cmake --build .
-    md_ret_require="${md_build}/zmusic/source/libzmusic.so"
-	make install
-}
+# function _build_zmusic() {
+    # mkdir build
+    # cd build
+    # cmake -DCMAKE_BUILD_TYPE=Release ..
+    # cmake --build .
+    # md_ret_require="${md_build}/zmusic/source/libzmusic.so"
+	# make install
+# }
 function sources_raze() {
     gitPullOrClone
 
@@ -60,7 +60,7 @@ function sources_raze() {
 function build_raze() {
  
     make
-    md_ret_require="${md_build}/build/${md_id}"
+    md_ret_require="${md_build}/${md_id}"
 }
 
 function install_raze() {
