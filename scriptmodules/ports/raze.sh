@@ -62,14 +62,14 @@ function build_raze() {
 	cd build
 	cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
     make
-    md_ret_require="${md_build}/${md_id}"
+    md_ret_require="${md_build}/build/${md_id}"
 }
 
 function install_raze() {
     md_ret_files=(
-        'raze'
-        'raze.pk3'
-        'soundfonts'
+        'build/raze'
+        'build/raze.pk3'
+        'build/soundfonts'
         'package/common/buildlic.txt'
         'package/common/gamecontrollerdb.txt'
     )
