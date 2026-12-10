@@ -7,7 +7,7 @@
 rp_module_id="uzdoom"
 rp_module_desc="UZDoom: Enhanced Doom Port"
 rp_module_licence="GPL3 https://raw.githubusercontent.com/UZDoom/UZDoom/refs/heads/trunk/LICENSE"
-rp_module_repo="git https://github.com/coelckers/uzdoom :_get_branch_uzdoom"
+rp_module_repo="git https://github.com/UZDoom/UZDoom.git"
 rp_module_section="opt"
 rp_module_flags="!all 64bit"
 
