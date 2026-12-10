@@ -8,13 +8,9 @@ rp_module_id="amiberry"
 rp_module_desc="Amiberry: Commodore Amiga Emulator"
 rp_module_help="ROM Extension: .adf .chd .ipf .lha .zip\n\nCopy Amiga Games To: ${romdir}/amiga\nCopy CD32 Games To: ${romdir}/amigacd32\nCopy CDTV Games To: ${romdir}/amigacdtv\n\nCopy BIOS Files:\n\nkick34005.A500\nkick40063.A600\nkick40068.A1200\nkick40060.CD32\nkick34005.CDTV\n\nTo: ${biosdir}/amiga"
 rp_module_licence="GPL3 https://raw.githubusercontent.com/BlitterStudio/amiberry/master/LICENSE"
-rp_module_repo="git https://github.com/BlitterStudio/amiberry :_get_branch_amiberry"
+rp_module_repo="git https://github.com/BlitterStudio/amiberry.git"
 rp_module_section="opt"
 rp_module_flags="!all arm rpi2 rpi3 rpi4 rpi5 x86_64"
-
-function _get_branch_amiberry() {
-    download "https://api.github.com/repos/BlitterStudio/amiberry/releases/latest" - | grep -m 1 tag_name | cut -d\" -f4
-}
 
 function depends_amiberry() {
     local depends=(
@@ -45,14 +41,7 @@ function sources_amiberry() {
 }
 
 function build_amiberry() {
-    # Build CAPSImg
-    cd external/capsimg || exit
-    ./bootstrap
-    ./configure
-    make clean
-    make
-
-    # Build Amiberry
+ 
     cd "${md_build}" || exit
     cmake . \
         -B"build" \
@@ -74,18 +63,22 @@ function build_amiberry() {
 
 function install_amiberry() {
     md_ret_files=(
-        'build/abr'
+        'build/controllers'
         'build/amiberry'
         'build/data'
-        'build/kickstarts'
+        'build/roms'
     )
 
-    # Install CapsImg Library
+    # Install Plugins
     mkdir "${md_inst}/plugins"
-    cp -Pv "${md_build}"/external/capsimg/capsimg.so "${md_inst}/plugins"
+    cp -Pv "${md_build}/build"/external/capsimg/capsimg.so "${md_inst}/plugins"
+	cp -Pv "${md_build}/build"/external/floppybridge/libfloppybridge.so "${md_inst}/plugins"
+	cp -Pv "${md_build}/build"/external/imgui/libimgui.a "${md_inst}/plugins"
+	cp -Pv "${md_build}/build"/external/lhasa/liblhasa.a "${md_inst}/plugins"
+	cp -Pv "${md_build}/build"/external/mt32emu/libmt32emu.a "${md_inst}/plugins"
 
     # Install WHDBoot
-    cp -R "${md_build}/whdboot" "${md_inst}/whdboot-dist"
+    cp -R "${md_build}/build/whdboot" "${md_inst}/whdboot-dist"
 }
 
 function configure_amiberry() {
@@ -115,7 +108,7 @@ function configure_amiberry() {
             moveConfigDir "${md_inst}/${dir}" "${md_conf_root}/amiga/${md_id}/${dir}"
         done
 
-        moveConfigDir "${md_inst}/kickstarts" "${biosdir}/amiga"
+        moveConfigDir "${md_inst}/roms" "${biosdir}/amiga"
         moveConfigDir "${md_inst}/whdboot" "${md_conf_root}/amiga/${md_id}/whdboot"
         moveConfigFile "${md_inst}/data/cd32.nvr" "${md_conf_root}/amiga/${md_id}/cd32.nvr"
 
