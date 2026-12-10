@@ -53,8 +53,8 @@ function _build_zmusic() {
 function sources_raze() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # # Set Default Config Path(s)
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 }
 
 function build_raze() {
