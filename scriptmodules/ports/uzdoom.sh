@@ -4,23 +4,15 @@
 #
 # Please see the LICENSE file at the top-level directory of this distribution.
 
-rp_module_id="gzdoom"
-rp_module_desc="GZDoom: Enhanced Doom Port"
-rp_module_licence="GPL3 https://raw.githubusercontent.com/coelckers/gzdoom/master/LICENSE"
-rp_module_repo="git https://github.com/coelckers/gzdoom :_get_branch_gzdoom"
+rp_module_id="uzdoom"
+rp_module_desc="UZDoom: Enhanced Doom Port"
+rp_module_licence="GPL3 https://raw.githubusercontent.com/UZDoom/UZDoom/refs/heads/trunk/LICENSE"
+rp_module_repo="git https://github.com/coelckers/uzdoom :_get_branch_uzdoom"
 rp_module_section="opt"
 rp_module_flags="!all 64bit"
 
-function _get_branch_gzdoom() {
-    local gzdoom_version="g4.13.2"
-    echo "${gzdoom_version}"
-}
 
-function _get_branch_zmusic_gzdoom() {
-    download "https://api.github.com/repos/coelckers/zmusic/tags" - | grep -m 1 name | cut -d\" -f4
-}
-
-function depends_gzdoom() {
+function depends_uzdoom() {
     local depends=(
         'alsa-lib'
         'bzip2'
@@ -42,92 +34,39 @@ function depends_gzdoom() {
     getDepends "${depends[@]}"
 }
 
-function sources_gzdoom() {
+function sources_uzdoom() {
     gitPullOrClone
-
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
-
-    # Get ZMusic Sources, Required For GZDoom & Raze
-    _sources_zmusic_gzdoom
 }
 
-function _sources_zmusic_gzdoom() {
-    local tag 
-    tag="$(_get_branch_zmusic_gzdoom)"
 
-    gitPullOrClone "${md_build}/zmusic" "https://github.com/coelckers/ZMusic" "${tag}"
-
-    # Fix Soundfonts Path
-    sed -e "s|/sounds/sf2|/soundfonts|g" -i "${md_build}/zmusic/source/mididevices/music_fluidsynth_mididevice.cpp"
-}
-
-function _build_zmusic_gzdoom() {
-    cmake . \
-        -B"zmusic" \
-        -G"Ninja" \
-        -S"zmusic" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_LINKER_TYPE="LLD" \
-        -Wno-dev
-    ninja -C zmusic clean
-    ninja -C zmusic
-    md_ret_require="${md_build}/zmusic/source/libzmusic.so"
-}
-
-function build_gzdoom() {
-    # Build 'zmusic'
-    echo "*** Building ZMusic ***"
-    _build_zmusic_gzdoom
-
-    # Build 'gzdoom'
-    echo "*** Building GZDoom ***"
-    local params=()
-    ! hasFlag "vulkan" && params+=('-DHAVE_VULKAN=OFF')
-
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_LINKER_TYPE="LLD" \
-        -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS} -Wl,-rpath='${md_inst}/lib'" \
-        -DZMUSIC_INCLUDE_DIR="${md_build}/zmusic/include" \
-        -DZMUSIC_LIBRARIES="${md_build}/zmusic/source/libzmusic.so" \
-        -DPK3_QUIET_ZIPDIR="ON" \
-        "${params[@]}" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
+function build_uzdoom() {
+    mkdir build
+	cd build
+	cmake \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+    -G Ninja \
+    ..
+  cmake --build .
     md_ret_require="${md_build}/build/${md_id}"
 }
 
-function install_gzdoom() {
+function install_uzdoom() {
     md_ret_files=(
         'build/brightmaps.pk3'
         'build/fm_banks'
         'build/game_support.pk3'
         'build/game_widescreen_gfx.pk3'
-        'build/gzdoom'
-        'build/gzdoom.pk3'
+        'build/uzdoom'
+        'build/uzdoom.pk3'
         'build/lights.pk3'
         'build/soundfonts'
         'docs'
     )
 
-    # Install ZMusic Library
-    mkdir "${md_inst}/lib"
-    cp -Pv "${md_build}"/zmusic/source/*.so* "${md_inst}/lib"
 }
 
-function configure_gzdoom() {
+function configure_uzdoom() {
     local portname
     portname="doom"
 
@@ -165,7 +104,7 @@ function configure_gzdoom() {
         done
 
         # Create Default Config File
-        cat > "${md_conf_root}/${portname}/${md_id}/gzdoom.ini" << _INI_
+        cat > "${md_conf_root}/${portname}/${md_id}/uzdoom.ini" << _INI_
 [IWADSearch.Directories]
 Path=\$DOOMWADDIR/doom1
 Path=\$DOOMWADDIR/doom2
@@ -192,7 +131,7 @@ Path=\$PROGDIR/soundfonts
 Path=/usr/share/fm_banks
 Path=/usr/share/soundfonts
 _INI_
-        chown "${__user}":"${__group}" "${md_conf_root}/${portname}/${md_id}/gzdoom.ini"
+        chown "${__user}":"${__group}" "${md_conf_root}/${portname}/${md_id}/uzdoom.ini"
 
         # Create A Launcher Script
         local launcher_prefix="DOOMWADDIR=${romdir}/ports/${portname}"
