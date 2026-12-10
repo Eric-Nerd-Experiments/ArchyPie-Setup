@@ -4,15 +4,15 @@
 #
 # Please see the LICENSE file at the top-level directory of this distribution.
 
-rp_module_id="wolf4sdl"
-rp_module_desc="Wolf4SDL: Port of Wolfenstein 3D & Spear of Destiny"
+rp_module_id="intenseflow"
+rp_module_desc="intenseflow Port of Wolfenstein 3D & Spear of Destiny"
 rp_module_help="Copy Wolfenstein 3D & Spear of Destiny Game Files To: ${romdir}/ports/wolf3d"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/fabiangreffrath/wolf4sdl/master/license-gpl.txt"
-rp_module_repo="git https://github.com/fabiangreffrath/wolf4sdl master"
+rp_module_repo="git https://github.com/fabiangreffrath/intenseflow master"
 rp_module_section="opt"
 rp_module_flags=""
 
-function depends_wolf4sdl() {
+function depends_intenseflow() {
      local depends=(
         'sdl2_mixer'
         'sdl2'
@@ -20,36 +20,22 @@ function depends_wolf4sdl() {
     getDepends "${depends[@]}"
 }
 
-function sources_wolf4sdl() {
+function sources_intenseflow() {
     gitPullOrClone
 }
 
-function _get_opts_wolf4sdl() {
-    echo 'wolf4sdl-sw-v14 -DCARMACIZED -DUPLOAD' # Shareware v1.4
-    echo 'wolf4sdl-3dr-v14 -DCARMACIZED' # 3D Realms/Apogee v1.4 Full
-    echo 'wolf4sdl-gt-v14 -DCARMACIZED -DGOODTIMES' # GT/id/Activision v1.4 Full
-    echo 'wolf4sdl-spear -DCARMACIZED -DGOODTIMES -DSPEAR' # Spear of Destiny
-    echo 'wolf4sdl-spear-sw -DCARMACIZED -DSPEARDEMO -DSPEAR' # Spear of Destiny Demo
+
+function build_intenseflow() {
+    cmake -B build
+    cmake --build build
+	md_ret_require="${md_build}/build/${md_id}"
 }
 
-function build_wolf4sdl() {
-    mkdir -p "bin"
-    local opt
-    while read -r opt; do
-        local bin="${opt%% *}"
-        local defs="${opt#* }"
-        make clean
-        CFLAGS+=" -DVERSIONALREADYCHOSEN -DGPL ${defs}" make
-        mv wolf3d "bin/${bin}"
-        md_ret_require+=("bin/${bin}")
-    done < <(_get_opts_wolf4sdl)
+function install_intenseflow() {
+    'build/intenseflow'
 }
 
-function install_wolf4sdl() {
-    md_ret_files=('bin')
-}
-
-function _game_data_wolf4sdl() {
+function _game_data_intenseflow() {
     local portname
     portname="wolf3d"
 
@@ -68,7 +54,7 @@ function _game_data_wolf4sdl() {
     chown -R "${__user}":"${__group}" "${romdir}/ports/${portname}"
 }
 
-function _add_games_wolf4sdl() {
+function _add_games_intenseflow() {
     local cmd="${1}"
     local dir
     local game
@@ -103,7 +89,7 @@ function _add_games_wolf4sdl() {
     done
 }
 
-function configure_wolf4sdl() {
+function configure_intenseflow() {
     local portname
     portname="wolf3d"
 
@@ -122,7 +108,7 @@ function get_md5sum() {
     [[ -n "\${file}" ]] && md5sum "\${file}" 2>/dev/null | cut -d" " -f1
 }
 
-function launch_wolf4sdl() {
+function launch_intenseflow() {
     local wad_file="\${1}"
     declare -A game_checksums=(
         ['6efa079414b817c97db779cecfb081c9']="wolf4sdl-sw-v14"
@@ -143,13 +129,13 @@ function launch_wolf4sdl() {
     fi
 }
 
-launch_wolf4sdl "\${1}"
+launch_intenseflow "\${1}"
 _EOF_
         chmod +x "${md_inst}/bin/${md_id}.sh"
 
         # Add Shareware Files
-        _game_data_wolf4sdl
+        _game_data_intenseflow
     fi
 
-    _add_games_wolf4sdl "${md_inst}/bin/${md_id}.sh %ROM%"
+    _add_games_intenseflow "${md_inst}/bin/${md_id}.sh %ROM%"
 }
