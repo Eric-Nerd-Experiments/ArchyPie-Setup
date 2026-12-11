@@ -48,11 +48,11 @@ function build_dosbox-staging() {
     cmake --preset=release-linux
     cmake --build --preset=release-linux
 
-    md_ret_require="${md_build}/build/dosbox"
+    md_ret_require="${md_build}/build/release-linux/dosbox"
 }
 
 function install_dosbox-staging() {
-    cmake --install "${md_build}/build/"
+    cmake --install "${md_build}/build/release-linux"
     md_ret_require="${md_inst}/bin/dosbox"
 }
 
