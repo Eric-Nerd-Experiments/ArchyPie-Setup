@@ -52,6 +52,7 @@ function build_dosbox-staging() {
 }
 
 function install_dosbox-staging() {
+    cd "${md_build}/build/release-linux/"
     cmake -DCMAKE_INSTALL_PREFIX= "$md_inst" --install "${md_build}/build/release-linux"
     md_ret_require="${md_inst}/bin/dosbox"
 }
