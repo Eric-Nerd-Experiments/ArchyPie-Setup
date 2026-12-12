@@ -8,7 +8,7 @@ rp_module_id="ecwolf"
 rp_module_desc="ECWolf: Advanced Source Port For Wolfenstein 3D, Spear of Destiny & Super 3D Noah's Ark"
 rp_module_licence="GPL2 https://bitbucket.org/ecwolf/ecwolf/raw/854becdaa0f59291f619621003cfed67dd6f5c96/docs/license-gpl.txt"
 rp_module_help="Copy Wolfenstein 3D, Spear of Destiny & Super 3D Noah's Ark Game Files To: ${romdir}/ports/wolf3d"
-rp_module_repo="git https://bitbucket.org/ecwolf/ecwolf master"
+rp_module_repo="git https://github.com/ECWolfEngine/ECWolf.git master"
 rp_module_section="opt"
 rp_module_flags=""
 
