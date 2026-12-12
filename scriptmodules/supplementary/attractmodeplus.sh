@@ -161,7 +161,7 @@ function sources_attractmodeplus() {
     sed -e "s|/.attract|/ArchyPie/configs/${md_id}|g" -i "${md_build}/src/fe_settings.cpp"
 
     # Fix FFMPEG
-    applyPatch "${md_data}/01_fix_ffmpeg.patch"
+   # applyPatch "${md_data}/01_fix_ffmpeg.patch"
 }
 
 function build_attractmodeplus() {
