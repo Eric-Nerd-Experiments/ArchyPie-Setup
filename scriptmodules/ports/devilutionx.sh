@@ -43,7 +43,7 @@ function build_devilutionx() {
     ver="$(_get_branch_devilutionx)"
 
     cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release
-    cmake --build build -j $(getconf _NPROCESSORS_ONLN)
+    cmake --build build
     md_ret_require="${md_build}/build/${md_id}"
 }
 
