@@ -26,7 +26,7 @@ function sources_intenseflow() {
 
 
 function build_intenseflow() {
-    cmake -B build
+    cmake -B build -DUSE_SHADING=ON -DUSE_DIR3DSPR=ON -DUSE_FLOORCEILINGTEX=ON -DUSE_HIRES=ON -DUSE_CLOUDSKY=ON -DUSE_STARSKY=ON -DUSE_RAIN=ON -DUSE_SNOW=ON
     cmake --build build
 	md_ret_require="${md_build}/build/${md_id}"
 }
