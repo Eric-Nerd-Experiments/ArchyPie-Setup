@@ -18,9 +18,6 @@ rp_module_repo="git https://github.com/ptitSeb/prototype.git master 12d2de8"
 rp_module_section="exp"
 rp_module_flags=""
 
-function depends_prototype() {
-    getDepends libsdl2-dev libsdl2-mixer-dev
-}
 
 function sources_prototype() {
     gitPullOrClone
