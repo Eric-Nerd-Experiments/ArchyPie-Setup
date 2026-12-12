@@ -25,7 +25,7 @@ function sources_lr-uzem() {
 function build_lr-uzem() {
     make -f Makefile.libretro clean
     make -f Makefile.libretro
-    md_ret_require="{md_build}/uzem_libretro.so"
+    md_ret_require="${md_build}/uzem_libretro.so"
 }
 
 function install_lr-uzem() {

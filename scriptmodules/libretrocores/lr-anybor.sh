@@ -42,7 +42,7 @@ function build_lr-anybor() {
         aarch64) target="linux-aarch64" ;;
         riscv64) target="linux-riscv64" ;;
     esac
-    output="${md_build}.build/dist/$target/anybor_libretro.so"
+    output="${md_build}/.build/dist/$target/anybor_libretro.so"
     if [[ ! -s "$output" ]]; then
         md_ret_errors+=("AnyBOR output missing or empty: $output")
         return 1
@@ -83,7 +83,7 @@ function configure_lr-anybor() {
 
     # Use AnyBOR as default only when OpenBOR has no default yet.
     # RetroPie's addEmulator preserves an already selected default.
-    addEmulator 1 "$md_id" "openbor" "$md_inst/anybor_libretro.so"
+    addEmulator 1 "${md_id}" "openbor" "${md_inst}/anybor_libretro.so"
     addSystem "openbor" "OpenBOR" ".pak .spk .zip .anybor"
 
     mkUserDir "$info_dir"

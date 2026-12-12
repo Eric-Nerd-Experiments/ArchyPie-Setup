@@ -27,7 +27,7 @@ function build_lr-wasm4() {
 
 function install_lr-wasm4() {
     md_ret_files=(
-        '${md_build}/build/runtimes/native/build/wasm4_libretro.so'
+        '/build/runtimes/native/build/wasm4_libretro.so'
     )
 }
 
