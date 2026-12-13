@@ -49,16 +49,15 @@ function depends_rpcs3() {
 
 function sources_rpcs3() {
     gitPullOrClone
+    git submodule sync
 
-    # Set Default Config Path(s)
-    sed -e "s|\"%s/.config\"|\"%s/ArchyPie/configs/${md_id}\"|g" -i "${md_build}/3rdparty/libsdl-org/SDL/src/core/linux/SDL_ibus.c"
-    sed -e "s|\"/.local/share/\"|\"/ArchyPie/configs/${md_id}/\"|g" -i "${md_build}/3rdparty/libsdl-org/SDL/src/filesystem/unix/SDL_sysfilesystem.c"
-    sed -e "s|\"/.config\"|\"/ArchyPie/configs\"|g" -i "${md_build}/Utilities/File.cpp"
 }
 
 function build_rpcs3() {
  cmake -B build -G Ninja \
  -DCMAKE_INSTALL_PREFIX="${md_inst}" \
+ -DCMAKE_C_COMPILER="clang" \
+ -DCMAKE_CXX_COMPILER="clang++" \
     ninja -C build clean
     ninja -C build
     md_ret_require="${md_build}/build/bin/${md_id}"
