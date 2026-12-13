@@ -54,12 +54,9 @@ function sources_rpcs3() {
 }
 
 function build_rpcs3() {
- cmake -B build -GNinja \
- -DCMAKE_INSTALL_PREFIX="${md_inst}" \
- -DCMAKE_C_COMPILER="clang" \
- -DCMAKE_CXX_COMPILER="clang++" \
+   cmake -B build -GNinja -DCMAKE_INSTALL_PREFIX="${md_inst}"
    cmake --build build
-    md_ret_require="${md_build}/build/bin/${md_id}"
+   md_ret_require="${md_build}/build/bin/${md_id}"
 }
 
 function install_rpcs3() {

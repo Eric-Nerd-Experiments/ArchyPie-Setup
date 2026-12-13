@@ -52,37 +52,23 @@ function depends_cemu() {
 function sources_cemu() {
     gitPullOrClone
 
-    # Fix 'glslang' & 'cubeb'
-    applyPatch "${md_data}/01_fix_glslang_cubeb_errors.patch"
+    # # Fix 'glslang' & 'cubeb'
+    # applyPatch "${md_data}/01_fix_glslang_cubeb_errors.patch"
 
-    # Use System 'fmt'
-    sed "/FMT_HEADER_ONLY/d" -i "${md_build}/src/Common/precompiled.h"
+    # # Use System 'fmt'
+    # sed "/FMT_HEADER_ONLY/d" -i "${md_build}/src/Common/precompiled.h"
 
-    # Fix 'glm'
-    sed -e "s|glm::glm|glm|g" -i "${md_build}/src/Common/CMakeLists.txt" "${md_build}/src/input/CMakeLists.txt"
+    # # Fix 'glm'
+    # sed -e "s|glm::glm|glm|g" -i "${md_build}/src/Common/CMakeLists.txt" "${md_build}/src/input/CMakeLists.txt"
 
-    # Set Default Config Path(s)
-    sed -e "s|wxS(\"/.local/share\")) + \"/\" + appName|wxS(\"/ArchyPie/configs/${md_id}\"))|g" -i "${md_build}/src/gui/CemuApp.cpp"
-    sed -e "s|wxS(\"/.config\")) + \"/\" + appName|wxS(\"/ArchyPie/configs/${md_id}\"))|g" -i "${md_build}/src/gui/CemuApp.cpp"
+    # # Set Default Config Path(s)
+    # sed -e "s|wxS(\"/.local/share\")) + \"/\" + appName|wxS(\"/ArchyPie/configs/${md_id}\"))|g" -i "${md_build}/src/gui/CemuApp.cpp"
+    # sed -e "s|wxS(\"/.config\")) + \"/\" + appName|wxS(\"/ArchyPie/configs/${md_id}\"))|g" -i "${md_build}/src/gui/CemuApp.cpp"
 }
 
 function build_cemu() {
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DENABLE_VCPKG="OFF" \
-        -DPORTABLE="OFF" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
+ cmake -S . -B build -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX="${md_inst}" -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -G Ninja
+ cmake --build build
     md_ret_require="${md_build}/bin/Cemu_release"
 }
 

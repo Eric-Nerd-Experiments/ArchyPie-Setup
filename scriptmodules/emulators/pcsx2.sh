@@ -69,19 +69,26 @@ function sources_pcsx2() {
 function build_pcsx2() {
     # Build 'pcsx2'
     echo "*** Building PCSX2 ***"
-   .github/workflows/scripts/linux/build-dependencies-qt.sh deps
-   cmake -B build \
-   -DCMAKE_BUILD_TYPE=Release \
-   -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-   -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
-   -DCMAKE_C_COMPILER=clang \
-   -DCMAKE_CXX_COMPILER=clang++ \
-   -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-   -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld" \
-   -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-   -DCMAKE_PREFIX_PATH="$PWD/deps" \
-   -GNinja
-   ninja -C build
+    cmake . \
+        -B"build" \
+        -G"Ninja" \
+        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_C_COMPILER="clang" \
+        -DCMAKE_CXX_COMPILER="clang++" \
+        -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS} -Wl,-rpath='${md_inst}/lib'" \
+        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
+        -DCMAKE_LINKER_TYPE="LLD" \
+        -DCMAKE_PREFIX_PATH="${md_build}/deps" \
+        -DENABLE_TESTS="OFF" \
+        -DLTO_PCSX2_CORE="ON" \
+        -DUSE_BACKTRACE="OFF" \
+        -DUSE_SYSTEM_LIBS="ON" \
+        -DWAYLAND_API="ON" \
+        -DX11_API="ON" \
+        -Wno-dev
+    ninja -C build clean
+    ninja -C build
    md_ret_require="${md_build}/build/bin/${md_id}-qt"
 }
 
