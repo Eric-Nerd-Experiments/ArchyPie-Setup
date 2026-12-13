@@ -57,22 +57,8 @@ function sources_rpcs3() {
 }
 
 function build_rpcs3() {
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DDISABLE_LTO="ON" \
-        -DUSE_SYSTEM_CURL="ON" \
-        -DUSE_SYSTEM_FFMPEG="ON" \
-        -DUSE_SYSTEM_LIBPNG="ON" \
-        -DUSE_SYSTEM_PUGIXML="ON" \
-        -DUSE_SYSTEM_SDL="ON" \
-        -DUSE_SYSTEM_ZLIB="ON" \
-        -Wno-dev
+ cmake -B build -G Ninja \
+ -DCMAKE_INSTALL_PREFIX="${md_inst}" \
     ninja -C build clean
     ninja -C build
     md_ret_require="${md_build}/build/bin/${md_id}"
