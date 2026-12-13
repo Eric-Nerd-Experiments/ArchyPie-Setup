@@ -61,11 +61,7 @@ function depends_pcsx2() {
 function sources_pcsx2() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
-
- 
-    # Get Patches & Compress Them
+     # Get Patches & Compress Them
     gitPullOrClone "${md_build}/patches" "https://github.com/PCSX2/pcsx2_patches" "main"
     7z a -r "${md_build}/patches/patches.zip" "${md_build}/patches/patches/."
 }
