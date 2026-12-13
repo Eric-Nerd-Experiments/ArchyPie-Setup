@@ -69,6 +69,9 @@ function sources_pcsx2() {
 function build_pcsx2() {
     # Build 'pcsx2'
     echo "*** Building PCSX2 ***"
+	cd .github/workflows/scripts/linux/
+	./build-dependencies-qt.sh deps
+	cd "${md_build}" || exit
     cmake . \
         -B"build" \
         -G"Ninja" \
