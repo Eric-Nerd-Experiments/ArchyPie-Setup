@@ -76,7 +76,6 @@ function install_cemu() {
     md_ret_files=(
         'bin/Cemu_release'
         'bin/gameProfiles'
-        'bin/shaderCache'
         'bin/resources'
     )
 }
