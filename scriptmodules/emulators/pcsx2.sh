@@ -64,60 +64,29 @@ function sources_pcsx2() {
     # Set Default Config Path(s)
     applyPatch "${md_data}/01_set_default_config_path.patch"
 
-    # Get 'shaderc' PCSX2 Requires A Custom Build, Ref: https://github.com/PCSX2/pcsx2/wiki/10-Building-on-Linux
-    gitPullOrClone "${md_build}/shaderc" "https://github.com/google/shaderc" "main"
-    applyPatch "${md_data}/02_custom_shaderc.patch"
-
+ 
     # Get Patches & Compress Them
     gitPullOrClone "${md_build}/patches" "https://github.com/PCSX2/pcsx2_patches" "main"
     7z a -r "${md_build}/patches/patches.zip" "${md_build}/patches/patches/."
 }
 
 function build_pcsx2() {
-    # Build 'shaderc'
-    echo "*** Building shaderc ***"
-    cd "${md_build}/shaderc" || exit
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_INSTALL_PREFIX="${md_build}/deps" \
-        -DCMAKE_LINKER_TYPE="LLD" \
-        -Dglslang_SOURCE_DIR="/usr/include/glslang" \
-        -DSHADERC_SKIP_COPYRIGHT_CHECK="ON" \
-        -DSHADERC_SKIP_EXAMPLES="ON" \
-        -DSHADERC_SKIP_TESTS="ON" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build install
-
     # Build 'pcsx2'
     echo "*** Building PCSX2 ***"
-    cd "${md_build}" || exit
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS} -Wl,-rpath='${md_inst}/lib'" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_LINKER_TYPE="LLD" \
-        -DCMAKE_PREFIX_PATH="${md_build}/deps" \
-        -DENABLE_TESTS="OFF" \
-        -DLTO_PCSX2_CORE="ON" \
-        -DUSE_BACKTRACE="OFF" \
-        -DUSE_SYSTEM_LIBS="ON" \
-        -DWAYLAND_API="ON" \
-        -DX11_API="ON" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
-    md_ret_require="${md_build}/build/bin/${md_id}-qt"
+   .github/workflows/scripts/linux/build-dependencies-qt.sh deps
+   cmake -B build \
+   -DCMAKE_BUILD_TYPE=Release \
+   -DCMAKE_INSTALL_PREFIX="${md_inst}" \
+   -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
+   -DCMAKE_C_COMPILER=clang \
+   -DCMAKE_CXX_COMPILER=clang++ \
+   -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
+   -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld" \
+   -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
+   -DCMAKE_PREFIX_PATH="$PWD/deps" \
+   -GNinja
+   ninja -C build
+   md_ret_require="${md_build}/build/bin/${md_id}-qt"
 }
 
 function install_pcsx2() {
@@ -127,11 +96,7 @@ function install_pcsx2() {
         "build/bin/translations"
     )
 
-    # Install 'shaderc' Library
-    mkdir "${md_inst}/lib"
-    cp -Pv "${md_build}/deps/lib/libshaderc_shared.so" "${md_inst}/lib"
-
-    # Install Patch Files
+     # Install Patch Files
     install -Dm644 "${md_build}/patches/patches.zip" -t "${md_inst}/resources"
 }
 
