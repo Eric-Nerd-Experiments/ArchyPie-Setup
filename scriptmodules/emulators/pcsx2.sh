@@ -58,84 +58,15 @@ function depends_pcsx2() {
     getDepends "${depends[@]}"
 }
 
-function sources_pcsx2() {
-    gitPullOrClone
-
-     # Get Patches & Compress Them
-    gitPullOrClone "${md_build}/patches" "https://github.com/PCSX2/pcsx2_patches" "main"
-    7z a -r "${md_build}/patches/patches.zip" "${md_build}/patches/patches/."
-}
-
-function build_pcsx2() {
-    # Build 'pcsx2'
-    echo "*** Building PCSX2 ***"
-	cd .github/workflows/scripts/linux/
-	./build-dependencies-qt.sh deps
-	cd "${md_build}" || exit
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS="${LDFLAGS} -Wl,-rpath='${md_inst}/lib'" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_LINKER_TYPE="LLD" \
-        -DCMAKE_PREFIX_PATH="${md_build}/deps" \
-        -DENABLE_TESTS="OFF" \
-        -DLTO_PCSX2_CORE="ON" \
-        -DUSE_BACKTRACE="OFF" \
-        -DUSE_SYSTEM_LIBS="ON" \
-        -DWAYLAND_API="ON" \
-        -DX11_API="ON" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
-   md_ret_require="${md_build}/build/bin/${md_id}-qt"
-}
-
-function install_pcsx2() {
-    md_ret_files=(
-        "build/bin/pcsx2-qt"
-        "build/bin/resources"
-        "build/bin/translations"
-    )
-
-     # Install Patch Files
-    install -Dm644 "${md_build}/patches/patches.zip" -t "${md_inst}/resources"
+function install_bin_pcsx2() {
+ paru -S --skipreview pcsx2
 }
 
 function configure_pcsx2() {
-    moveConfigDir "${arpdir}/${md_id}" "${md_conf_root}/ps2/${md_id}"
+    mkRomDir "ps2"
 
-    if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "ps2"
-
-        mkUserDir "${biosdir}/ps2"
-        mkUserDir "${arpdir}/${md_id}/inis"
-
-        # Set Default Config File
-        local config
-        config="$(mktemp)"
-        iniConfig " = " "" "${config}"
-
-        echo "[UI]" > "${config}"
-        iniSet "SettingsVersion" "1"
-        iniSet "StartFullscreen" "true"
-        iniSet "HideMouseCursor" "true"
-        iniSet "ConfirmShutdown" "false"
-        echo "[GameList]" >> "${config}"
-        iniSet "Paths" "${romdir}/ps2"
-        echo "[Folders]" >> "${config}"
-        iniSet "Bios" "${biosdir}/ps2"
-
-        copyDefaultConfig "${config}" "${md_conf_root}/ps2/${md_id}/inis/PCSX2.ini"
-        rm "${config}"
-    fi
-
-    addEmulator 1 "${md_id}"     "ps2" "${md_inst}/pcsx2-qt -nogui -fullscreen %ROM%"
-    addEmulator 0 "${md_id}-gui" "ps2" "${md_inst}/pcsx2-qt -fullscreen"
-
+        addEmulator 0 "$md_id" "ps2" "pcsx2-qt -nofullscreen %ROM%"
+        addEmulator 1 "$md_id-nogui" "ps2" "pcsx2-qt -fullscreen -nogui %ROM%"
+ 
     addSystem "ps2"
 }
