@@ -25,7 +25,7 @@ function depends_simcoupe() {
 
 function install_bin_simcoupe() {
 downloadAndExtract "${md_repo_url}"  "${md_build}"
-mv "${md_build}" "${md_inst}"
+mv "$md_build/simcoupe_1.2.17_linux_amd64/*" "${md_inst}"
 }
 
 function configure_simcoupe() {
@@ -33,7 +33,7 @@ function configure_simcoupe() {
 
     moveConfigDir "${arpdir}/${md_id}" "${md_conf_root}/samcoupe/${md_id}"
 
-    addEmulator 1 "${md_id}" "samcoupe" "${md_inst}/bin/${md_id} autoboot -disk1 %ROM% -fullscreen"
+    addEmulator 1 "${md_id}" "samcoupe" "${md_inst}/${md_id} autoboot -disk1 %ROM% -fullscreen"
 
     addSystem "samcoupe"
 }
