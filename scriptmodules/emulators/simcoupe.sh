@@ -24,8 +24,7 @@ function depends_simcoupe() {
 }
 
 function install_bin_simcoupe() {
-downloadAndExtract "${md_repo_url}"  "${md_build}"
-mv "$md_build/simcoupe_1.2.17_linux_amd64/*" "${md_inst}"
+downloadAndExtract "${md_repo_url}" "${md_inst}" --strip-components 1
 }
 
 function configure_simcoupe() {
