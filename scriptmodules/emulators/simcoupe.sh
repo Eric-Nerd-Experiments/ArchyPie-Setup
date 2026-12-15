@@ -24,7 +24,8 @@ function depends_simcoupe() {
 }
 
 function install_bin_simcoupe() {
-downloadAndExtract "${md_repo_url}"  "${md_inst}"
+downloadAndExtract "${md_repo_url}"  "${md_build}"
+mv "${md_build}" "${md_inst}"
 }
 
 function configure_simcoupe() {
