@@ -21,29 +21,8 @@ function depends_tsugaru() {
     getDepends "${depends[@]}"
 }
 
-function sources_tsugaru() {
-    gitPullOrClone
-}
-
-function build_tsugaru() {
-    cmake . \
-        -B"build" \
-        -G"Ninja" \
-        -S"src" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
-        -DCMAKE_C_COMPILER="gcc" \
-        -DCMAKE_CXX_COMPILER="g++" \
-        -Wno-dev
-    ninja -C build clean
-    ninja -C build
-
-    md_ret_require=("build/main_cui/Tsugaru_CUI")
-}
-
-function install_tsugaru() {
-    md_ret_files=('build/main_cui/Tsugaru_CUI')
+function install_bin_tsugaru() {
+    aura -A --noconfirm townsemu-git
 }
 
 function configure_tsugaru() {
@@ -52,8 +31,10 @@ function configure_tsugaru() {
         mkUserDir "${biosdir}/fmtowns"
     fi
 
-    addEmulator 0 "${md_id}-fd" "fmtowns" "${md_inst}/Tsugaru_CUI ${biosdir}/fmtowns -FULLSCREEN -GAMEPORT0 KEY -FD0 %ROM%"
-    addEmulator 1 "${md_id}-cd" "fmtowns" "${md_inst}/Tsugaru_CUI ${biosdir}/fmtowns -FULLSCREEN -GAMEPORT0 KEY -CD %ROM%"
+    addEmulator 0 "${md_id}-fd" "fmtowns" "/usr/bin/Tsugaru_CUI ${biosdir}/fmtowns -FULLSCREEN -GAMEPORT0 KEY -FD0 %ROM%"
+    addEmulator 0 "${md_id}-cd" "fmtowns" "/usr/bin//Tsugaru_CUI ${biosdir}/fmtowns -FULLSCREEN -GAMEPORT0 KEY -CD %ROM%"
+	addEmulator 0 "${md_id}-fd-GUI" "fmtowns" "/usr/bin/Tsugaru_GUI ${biosdir}/fmtowns -FULLSCREEN -GAMEPORT0 KEY -FD0 %ROM%"
+    addEmulator 1 "${md_id}-cd-GUI" "fmtowns" "/usr/bin//Tsugaru_GUI ${biosdir}/fmtowns -FULLSCREEN -GAMEPORT0 KEY -CD %ROM%"
 
     addSystem "fmtowns"
 }

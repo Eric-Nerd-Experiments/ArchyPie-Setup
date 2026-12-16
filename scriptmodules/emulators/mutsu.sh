@@ -21,26 +21,8 @@ function depends_mutsu() {
     getDepends "${depends[@]}"
 }
 
-function sources_mutsu() {
-    gitPullOrClone
-
-    sources_tsugaru
-
-    # Set Location Of External Dependencies
-    sed -e "s|TOWNSEMU|tsugaru|g" -i "${md_build}/src/CMakeLists.txt"
-}
-
-function build_mutsu() {
-    mkdir build
-	cd build
-	cmake ../src
-    cmake --build . --config Release
-
-    md_ret_require=("build/main_cui/Mutsu_CUI")
-}
-
-function install_mutsu() {
-    md_ret_files=('build/main_cui/Mutsu_CUI')
+function install_bin_mutsu() {
+aura -A --noconfirm mutsu-git
 }
 
 function configure_mutsu() {
@@ -49,8 +31,10 @@ function configure_mutsu() {
         mkUserDir "${biosdir}/fm7"
     fi
 
-    addEmulator 1 "${md_id}" "fm7" "${md_inst}/Mutsu_CUI ${biosdir}/fm7 -FULLSCREEN -FD0 %ROM%"
-    addEmulator 0 "${md_id}-tape" "fm7" "${md_inst}/Mutsu_CUI ${biosdir}/fm7 -FULLSCREEN -AUTOSTARTTAPE -TAPE %ROM%"
+    addEmulator 0 "${md_id}" "fm7" "/usr/bin/mutsu_cui ${biosdir}/fm7 -FULLSCREEN -FD0 %ROM%"
+    addEmulator 0 "${md_id}-tape" "fm7" "/usr/bin/mutsu_cui ${biosdir}/fm7 -FULLSCREEN -AUTOSTARTTAPE -TAPE %ROM%"
+	addEmulator 1 "${md_id}-GUI" "fm7" "/usr/bin/mutsu_gui ${biosdir}/fm7 -FULLSCREEN -FD0 %ROM%"
+    addEmulator 0 "${md_id}-tape-GUI" "fm7" "/usr/bin/mutsu_gui ${biosdir}/fm7 -FULLSCREEN -AUTOSTARTTAPE -TAPE %ROM%"
 
     addSystem "fm7"
 }
