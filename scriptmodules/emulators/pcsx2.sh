@@ -59,7 +59,7 @@ function depends_pcsx2() {
 }
 
 function install_bin_pcsx2() {
- paru -S --skipreview pcsx2
+ aura -A --noconfirm pcsx2
 }
 
 function configure_pcsx2() {
