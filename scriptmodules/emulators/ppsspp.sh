@@ -78,6 +78,8 @@ function configure_ppsspp() {
 
     if [[ "${md_mode}" == "install" ]]; then
         mkRomDir "psp"
+		mkRomDir "psp-japan"
+		mkRomDir "pspminis"
         mkUserDir "${md_conf_root}/psp/${md_id}/PSP"
         ln -snf "${romdir}/psp" "${md_conf_root}/psp/${md_id}/PSP/GAME"
     fi
@@ -88,6 +90,10 @@ function configure_ppsspp() {
     fi
 
     addEmulator 0 "${md_id}" "psp" "${md_inst}/PPSSPPSDL ${params[*]} %ROM%"
+	addEmulator 0 "${md_id}" "psp-japan" "${md_inst}/PPSSPPSDL ${params[*]} %ROM%"
+	addEmulator 0 "${md_id}" "pspminis" "${md_inst}/PPSSPPSDL ${params[*]} %ROM%"
 
     addSystem "psp"
+	addSystem "psp-japan"
+	addSystem "pspminis"
 }

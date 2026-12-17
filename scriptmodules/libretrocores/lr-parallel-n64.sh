@@ -46,10 +46,26 @@ function install_lr-parallel-n64() {
 }
 
 function configure_lr-parallel-n64() {
+ 	local systems=(
+        'n64'
+		'n64dd'
+        'n64-japan'
+		'n64h'
+		'n64-hb'
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "n64"
-        mkUserDir "${biosdir}/n64"
-        defaultRAConfig "n64"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			mkUserDir "${biosdir}/n64"
+			defaultRAConfig "${system}"
+        done
+    
+
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/parallel_n64_libretro.so"
+        addSystem "${system}"
+    done
 
         setRetroArchCoreOption "parallel-n64-gfxplugin" "auto"
         setRetroArchCoreOption "parallel-n64-gfxplugin-accuracy" "low"
@@ -178,7 +194,4 @@ _EOF_
         chown "${__user}":"${__group}" "${biosdir}/n64/gles2n64rom.conf"
     fi
 
-    addEmulator 0 "${md_id}" "n64" "${md_inst}/parallel_n64_libretro.so"
-
-    addSystem "n64"
-}
+ }

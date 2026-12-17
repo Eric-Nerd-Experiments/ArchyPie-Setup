@@ -64,9 +64,13 @@ function install_bin_pcsx2() {
 
 function configure_pcsx2() {
     mkRomDir "ps2"
+	mkRomDir "ps2-japan"
 
         addEmulator 0 "$md_id" "ps2" "pcsx2-qt -nofullscreen %ROM%"
         addEmulator 1 "$md_id-nogui" "ps2" "pcsx2-qt -fullscreen -nogui %ROM%"
+		 addEmulator 0 "$md_id" "ps2-japan" "pcsx2-qt -nofullscreen %ROM%"
+        addEmulator 1 "$md_id-nogui" "ps2-japan" "pcsx2-qt -fullscreen -nogui %ROM%"
  
     addSystem "ps2"
+	addSystem "ps2-japan"
 }

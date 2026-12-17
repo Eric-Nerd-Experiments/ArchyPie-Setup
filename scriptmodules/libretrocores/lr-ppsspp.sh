@@ -36,17 +36,22 @@ function install_lr-ppsspp() {
 }
 
 function configure_lr-ppsspp() {
-    if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "psp"
-        mkUserDir "${biosdir}/psp"
-        defaultRAConfig "psp"
+ 	local systems=(
+        'psp'
+		'psp-japan'
+        'pspminis'
+    )
 
-        # Copy Assets
-        cp -Rv "${md_inst}/assets" "${biosdir}/psp/"
-        chown -R "${__user}":"${__group}" "${biosdir}/psp"
+    if [[ "${md_mode}" == "install" ]]; then
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			mkUserDir "${biosdir}/psp"
+			defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 1 "${md_id}" "psp" "${md_inst}/ppsspp_libretro.so"
-
-    addSystem "psp"
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/ppsspp_libretro.so"
+        addSystem "${system}"
+    done
 }

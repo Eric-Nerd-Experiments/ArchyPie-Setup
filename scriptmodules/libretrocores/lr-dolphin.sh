@@ -66,6 +66,10 @@ function configure_lr-dolphin() {
     local systems=(
         'gc'
         'wii'
+		'gc-hb'
+		'gc-japan'
+		'wii-hb'
+		'wii-japan'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

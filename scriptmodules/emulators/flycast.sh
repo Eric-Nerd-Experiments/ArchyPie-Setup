@@ -52,7 +52,7 @@ function configure_flycast() {
     local emu_params=("--config window:height=%YRES%" "--config window:width=%XRES%" "--config window:fullscreen=yes")
     local sys
 
-    for sys in "arcade" "dreamcast"; do
+    for sys in "atomiswave" "dreamcast" "dreamcast-hb" "dreamcast-japan" "naomi" "naomi2"; do
         addSystem "$sys"
         addEmulator 0 "${md_id}" "$sys" "${md_inst}/flycast ${emu_params[*]} %ROM%"
         [[ "$md_mode" == "install" ]] && mkRomDir "$sys"

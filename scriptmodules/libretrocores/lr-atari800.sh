@@ -34,6 +34,8 @@ function configure_lr-atari800() {
     local systems=(
         'atari800'
         'atari5200'
+		'atari5200h'
+        'atari5200-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

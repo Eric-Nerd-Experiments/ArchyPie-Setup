@@ -68,6 +68,7 @@ function configure_rpcs3() {
 
     if [[ "${md_mode}" == "install" ]]; then
         mkRomDir "ps3"
+		mkRomDir "ps3-japan"
 
         mkUserDir "${biosdir}/ps3"
 
@@ -79,9 +80,19 @@ ${md_inst}/bin/${md_id} --installfw ${biosdir}/ps3/PS3UPDAT.PUP
 _EOF_
         chmod a+x "${romdir}/ps3/${launcher}"
         chown "${__user}":"${__group}" "${romdir}/ps3/${launcher}"
+		
+		        local launcher="+Start ${md_id}-japan.sh"
+        cat > "${romdir}/ps3-japan/${launcher}" << _EOF_
+#!/usr/bin/env bash
+${md_inst}/bin/${md_id} --installfw ${biosdir}/ps3/PS3UPDAT.PUP
+_EOF_
+        chmod a+x "${romdir}/ps3-japan/${launcher}"
+        chown "${__user}":"${__group}" "${romdir}/ps3-japan/${launcher}"
     fi
 
     addEmulator 1 "${md_id}" "ps3" "${md_inst}/bin/rpcs3 --fullscreen --no-gui %ROM%"
+	addEmulator 1 "${md_id}" "ps3-japan" "${md_inst}/bin/rpcs3 --fullscreen --no-gui %ROM%"
 
     addSystem "ps3"
+	addSystem "ps3-japan"
 }

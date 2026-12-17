@@ -32,6 +32,12 @@ function configure_lr-snes9x() {
     local systems=(
         'satellaview'
         'snes'
+		'snesh'
+		'snes-unl'
+		'snes-hb'
+		'snes-msu1'
+		'sfc'
+		'sufami'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

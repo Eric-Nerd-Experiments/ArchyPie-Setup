@@ -31,6 +31,18 @@ function configure_lr-vbam() {
         'gb'
         'gba'
         'gbc'
+		'gbh'
+        'gbah'
+        'gbch'
+		'gb-hb'
+        'gba-hb'
+        'gbc-hb'
+		'gb-unl'
+        'gba-unl'
+        'gbc-unl'
+		'gb-japan'
+        'gba-japan'
+        'gbc-japan'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

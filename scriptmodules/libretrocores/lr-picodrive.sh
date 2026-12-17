@@ -47,8 +47,15 @@ function configure_lr-picodrive() {
     local systems=(
         'mastersystem'
         'megadrive'
+		'mastersystemh'
+        'megadriveh'
+		'mastersystem-hb'
+        'megadrive-hb'
+		'markiii'
+        'megadrive-japan'
         'sega32x'
         'segacd'
+		'segacd-japan'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

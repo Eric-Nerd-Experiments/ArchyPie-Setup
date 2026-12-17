@@ -85,9 +85,12 @@ function configure_cemu() {
 
     if [[ "${md_mode}" == "install" ]]; then
         mkRomDir "wiiu"
+		mkRomDir "wiiu-japan"
     fi
 
     addEmulator 1 "${md_id}" "wiiu" "${md_inst}/Cemu_release -f -g %ROM%"
+	addEmulator 1 "${md_id}" "wiiu-japan" "${md_inst}/Cemu_release -f -g %ROM%"
 
     addSystem "wiiu"
+	addSystem "wiiu-japan"
 }

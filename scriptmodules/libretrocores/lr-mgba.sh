@@ -38,6 +38,15 @@ function configure_lr-mgba() {
         'gb'
         'gba'
         'gbc'
+		'gb-japan'
+        'gba-japan'
+        'gbc-japan'
+		'gbh'
+        'gbah'
+        'gbch'
+		'gb-hb'
+        'gba-hb'
+        'gbc-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

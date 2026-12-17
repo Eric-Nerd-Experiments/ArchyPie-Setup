@@ -28,10 +28,20 @@ function install_lr-genesis-plus-gx() {
 function configure_lr-genesis-plus-gx() {
     local systems=(
         'gamegear'
+		'gamegearh'
+		'gamegear-japan'
+		'gamegear-hb'
         'mastersystem'
+		'mastersystemh'
+		'mastersystem-hb'
+		'markiii'
         'megadrive'
+		'megadriveh'
+		'megadrive-japan'
+		'megadrive-hb'
         'pico'
         'segacd'
+		'segacd-japan'
         'sg-1000'
     )
 

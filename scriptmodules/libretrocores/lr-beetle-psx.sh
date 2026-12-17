@@ -46,14 +46,22 @@ function install_lr-beetle-psx() {
 }
 
 function configure_lr-beetle-psx() {
+   	local systems=(
+        'psx'
+        'psx-hb'
+		'psx-japan'
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "psx"
-        mkUserDir "${biosdir}/psx"
-        defaultRAConfig "psx"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			mkUserDir "${biosdir}/psx"
+            defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 1 "${md_id}-hw" "psx" "${md_inst}/mednafen_psx_hw_libretro.so"
-    addEmulator 0 "${md_id}-sw" "psx" "${md_inst}/mednafen_psx_libretro.so"
-
-    addSystem "psx"
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/mednafen_psx_hw_libretro.so"
+        addSystem "${system}"
+    done
 }

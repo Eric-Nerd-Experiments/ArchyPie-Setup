@@ -26,13 +26,21 @@ function install_lr-beetle-lynx() {
 }
 
 function configure_lr-beetle-lynx() {
+ 	local systems=(
+        'atarilynx'
+        'atarilynxh'
+		'atarilynx-hb'
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "atarilynx"
-        mkUserDir "${biosdir}/atarilynx"
-        defaultRAConfig "atarilynx"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+            defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 0 "${md_id}" "atarilynx" "${md_inst}/mednafen_lynx_libretro.so"
-
-    addSystem "atarilynx"
+    for system in "${systems[@]}"; do
+        addEmulator 0 "${md_id}" "${system}" "${md_inst}/mednafen_lynx_libretro.so"
+        addSystem "${system}"
+    done
 }

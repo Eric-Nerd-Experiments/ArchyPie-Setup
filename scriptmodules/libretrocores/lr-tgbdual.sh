@@ -29,6 +29,14 @@ function configure_lr-tgbdual() {
     local systems=(
         'gb'
         'gbc'
+		'gbh'
+        'gbch'
+		'gb-japan'
+        'gbc-japan'
+		'gb-hb'
+        'gbc-hb'
+		'gb-unl'
+        'gbc-unl'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

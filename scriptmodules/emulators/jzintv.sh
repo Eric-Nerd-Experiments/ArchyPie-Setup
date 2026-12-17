@@ -68,6 +68,8 @@ function install_jzintv() {
 function configure_jzintv() {
     if [[ "${md_mode}" == "install" ]]; then
         mkRomDir "intellivision"
+		mkRomDir "intellivisionh"
+		mkRomDir "intellivision-hb"
         mkUserDir "${biosdir}/intellivision"
     fi
 
@@ -80,7 +82,11 @@ function configure_jzintv() {
     )
 
     addEmulator 1 "${md_id}" "intellivision" "${md_inst}/bin/${md_id} ${params[*]} %ROM%"
+	addEmulator 1 "${md_id}" "intellivisionh" "${md_inst}/bin/${md_id} ${params[*]} %ROM%"
+	addEmulator 1 "${md_id}" "intellivision-hb" "${md_inst}/bin/${md_id} ${params[*]} %ROM%"
     addEmulator 0 "${md_id}-ecs" "intellivision" "${md_inst}/bin/${md_id} ${params[*]} --ecs=1 %ROM%"
 
     addSystem "intellivision"
+	addSystem "intellivisionh"
+	addSystem "intellivision-hb"
 }

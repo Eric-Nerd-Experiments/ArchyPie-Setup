@@ -30,13 +30,22 @@ function install_lr-melonds() {
 }
 
 function configure_lr-melonds() {
+	local systems=(
+        'nds'
+		'nds-japan'
+        
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "nds"
-        mkUserDir "${biosdir}/nds"
-        defaultRAConfig "nds"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			mkUserDir "${biosdir}/nds"
+			defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 0 "${md_id}" "nds" "${md_inst}/melonds_libretro.so"
-
-    addSystem "nds"
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/melonds_libretro.so"
+        addSystem "${system}"
+    done
 }

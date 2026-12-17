@@ -64,24 +64,27 @@ function install_lr-mupen64plus-next() {
 }
 
 function configure_lr-mupen64plus-next() {
+	local systems=(
+        'n64'
+		'n64dd'
+		'n64h'
+		'n64-japan'
+		'n64-hb'
+        
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "n64"
-        mkUserDir "${biosdir}/n64"
-        defaultRAConfig "n64"
-
-        if isPlatform "rpi"; then
-            # Disable Hybrid Upscaling Filter (Needs Better GPU)
-            setRetroArchCoreOption "mupen64plus-next-HybridFilter" "False"
-            # Disable Overscan/VI Emulation (Slight Performance Drain)
-            setRetroArchCoreOption "mupen64plus-next-EnableOverscan" "Disabled"
-            # Enable Threaded GL Calls
-            setRetroArchCoreOption "mupen64plus-next-ThreadedRenderer" "True"
-        fi
-
-        setRetroArchCoreOption "mupen64plus-next-EnableNativeResFactor" "1"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			mkUserDir "${biosdir}/n64"
+			defaultRAConfig "${system}"
+        done
     fi
-
-    addEmulator 1 "${md_id}" "n64" "${md_inst}/mupen64plus_next_libretro.so"
-
-    addSystem "n64"
+	
+setRetroArchCoreOption "mupen64plus-next-EnableNativeResFactor" "1"
+    
+	for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/mupen64plus_next_libretro.so"
+        addSystem "${system}"
+    done
 }

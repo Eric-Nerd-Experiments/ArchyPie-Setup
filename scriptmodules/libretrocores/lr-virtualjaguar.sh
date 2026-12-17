@@ -27,12 +27,21 @@ function install_lr-virtualjaguar() {
 }
 
 function configure_lr-virtualjaguar() {
+ 	local systems=(
+        'atarijaguar'
+		'atarijaguarh'
+        'atarijaguar-hb'
+	)
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "atarijaguar"
-        defaultRAConfig "atarijaguar"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 1 "${md_id}" "atarijaguar" "${md_inst}/virtualjaguar_libretro.so"
-
-    addSystem "atarijaguar"
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/virtualjaguar_libretro.so"
+        addSystem "${system}"
+    done
 }
