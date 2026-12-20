@@ -13,7 +13,7 @@ rp_module_id="simutrans"
 rp_module_desc="Simutrans - freeware and open-source transportation simulator"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/aburch/simutrans/master/LICENSE.txt"
 rp_module_section="exp"
-rp_module_flags="!mali !x86"
+rp_module_flags=""
 
 function depends_simutrans() {
     getDepends xorg timidity freepats

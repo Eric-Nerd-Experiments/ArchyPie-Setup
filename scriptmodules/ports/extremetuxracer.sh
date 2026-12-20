@@ -13,7 +13,7 @@ rp_module_id="extremetuxracer"
 rp_module_desc="ExtremeTuxRacer - Linux verion of Mario cart"
 rp_module_licence="GPL2 https://sourceforge.net/p/extremetuxracer/code/HEAD/tree/trunk/COPYING?format=raw"
 rp_module_section="exp"
-rp_module_flags="!mali !x86"
+rp_module_flags=""
  
 function depends_extremetuxracer() {
     getDepends xorg
