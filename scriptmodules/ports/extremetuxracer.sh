@@ -15,11 +15,6 @@ rp_module_licence="GPL2 https://sourceforge.net/p/extremetuxracer/code/HEAD/tree
 rp_module_section="exp"
 rp_module_flags=""
  
-function depends_extremetuxracer() {
-    getDepends xorg
-}
-
-
 function install_bin_extremetuxracer() {
    pacmanInstall extremetuxracer
 }

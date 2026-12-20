@@ -15,9 +15,9 @@ rp_module_licence="GPL2 https://raw.githubusercontent.com/aburch/simutrans/maste
 rp_module_section="exp"
 rp_module_flags=""
 
-function depends_simutrans() {
-    getDepends xorg timidity freepats
-}
+# function depends_simutrans() {
+    # getDepends xorg timidity freepats
+# }
 
 function install_bin_simutrans() {
     pacmanInstall simutrans
