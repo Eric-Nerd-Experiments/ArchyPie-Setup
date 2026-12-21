@@ -29,15 +29,14 @@ rp_module_flags=""
 
 function sources_openfodder() {
     gitPullOrClone
+	git submodule update --init --recursive
 }
 
 function build_openfodder() {
  
-    cmake -B build \
-        -G Ninja \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX="$md_inst" \
-        cmake --build build
+    cmake -S . -B build -G Ninja \
+    -DCMAKE_TOOLCHAIN_FILE="$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake" -DCMAKE_INSTALL_PREFIX="$md_inst" \
+    cmake --build build
 
     # On Linux, CMake places the binary in the build dir (not Run/)
     md_ret_require="build/openfodder"
