@@ -14,7 +14,7 @@ rp_module_desc="OpenFodder - Cannon Fodder Engine"
 rp_module_licence="GPL3 https://raw.githubusercontent.com/OpenFodder/openfodder/master/gpl-3.0.txt"
 rp_module_repo="git https://github.com/OpenFodder/openfodder.git"
 rp_module_section="exp"
-rp_module_flags="!x86 !mali"
+rp_module_flags=""
 
 # function depends_openfodder() {
     # getDepends \
