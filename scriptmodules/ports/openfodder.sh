@@ -34,8 +34,7 @@ function sources_openfodder() {
 
 function build_openfodder() {
  
-    cmake -S . -B build -G Ninja \
-    -DCMAKE_TOOLCHAIN_FILE="$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake" -DCMAKE_INSTALL_PREFIX="$md_inst" \
+    cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/build/vcpkg-tool/scripts/buildsystems/vcpkg.cmake" -DCMAKE_INSTALL_PREFIX="$md_inst"
     cmake --build build
 
     # On Linux, CMake places the binary in the build dir (not Run/)
