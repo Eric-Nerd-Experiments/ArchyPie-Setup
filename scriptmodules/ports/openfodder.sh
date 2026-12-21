@@ -33,14 +33,14 @@ function sources_openfodder() {
 
 function build_openfodder() {
  
-    cmake -S "$md_build/openfodder" -B "$md_build/openfodder/build" \
+    cmake -B build \
         -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX="$md_inst" \
-        cmake --build "$md_build/openfodder/build"
+        cmake --build build
 
     # On Linux, CMake places the binary in the build dir (not Run/)
-    md_ret_require="$md_build/openfodder/build/openfodder"
+    md_ret_require="build/openfodder"
 }
 
 function install_openfodder() {
