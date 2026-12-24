@@ -3,7 +3,7 @@
 rp_module_id="atomulator"
 rp_module_desc="Acorn Atom Emulator (hoglet67 Linux i686 Binary)"
 rp_module_licence="GPL2 https://githubusercontent.com"
-rp_module_repo="file https://github.com"
+rp_module_repo="file https://github.com/hoglet67/Atomulator/releases/download/1.32-rc4/Atomulator-linux-i686-1.32-rc4.tar.gz"
 rp_module_section="exp"
 rp_module_flags="!all x86"
 
@@ -16,6 +16,7 @@ function install_atomulator() {
         'Atomulator'
         'roms'
         'ddnoise'
+        'mmc'
     )
 }
 
