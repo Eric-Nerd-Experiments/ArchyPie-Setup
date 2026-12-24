@@ -6,7 +6,7 @@
 
 rp_module_id="lr-virtualjaguar"
 rp_module_desc="Atari Jaguar Libretro Core"
-rp_module_help="ROM Extensions: .abs .bin .cof .j64 .jag .prg .rom .zip\n\nCopy Atari Jaguar ROMs To: ${romdir}/atarijaguar"
+rp_module_help="ROM Extensions: .abs .bin .cof .j64 .jag .prg .rom .zip .cue .cdi .chd\n\nCopy Atari Jaguar ROMs To: ${romdir}/atarijaguar"
 rp_module_licence="GPL3 https://raw.githubusercontent.com/libretro/virtualjaguar-libretro/master/docs/GPLv3"
 rp_module_repo="git https://github.com/libretro/virtualjaguar-libretro master"
 rp_module_section="exp"
@@ -31,6 +31,7 @@ function configure_lr-virtualjaguar() {
         'atarijaguar'
 		'atarijaguarh'
         'atarijaguar-hb'
+		'atarijaguar-cd'
 	)
 
     if [[ "${md_mode}" == "install" ]]; then
