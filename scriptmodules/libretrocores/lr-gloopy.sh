@@ -8,7 +8,7 @@ rp_module_id="lr-gloopy"
 rp_module_desc="A Casio Loopy libretro core forked from LoopyMSE."
 rp_module_help="ROM Extensions: .bin\n\nCopy loopy ROMs To: ${romdir}/loopy"
 rp_module_licence="GPL-3 https://github.com/seriamaugenlicher/gloopy?tab=GPL-3.0-1-ov-file"
-rp_module_repo="git https://github.com/seriamaugenlicher/gloopy.git"
+rp_module_repo="git https://github.com/seriamaugenlicher/gloopy.git main"
 rp_module_section="exp"
 
 function sources_lr-gloopy() {
