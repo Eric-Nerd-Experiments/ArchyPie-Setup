@@ -8,7 +8,7 @@ rp_module_id="lr-gam8"
 rp_module_desc="Bit Corporation Gamate Libretro Core"
 rp_module_help="ROM Extensions: .bin .zip\n\nCopy Gamemaster ROMs To: ${romdir}/gamate copy BIOS to${biosdir}/gamate  "
 rp_module_licence="GPL2 https://github.com/RetrogamingNaBalkone/gam8-libretro?tab=GPL-2.0-1-ov-file"
-rp_module_repo="git https://github.com/RetrogamingNaBalkone/gam8.git main"
+rp_module_repo="git https://github.com/RetrogamingNaBalkone/gam8-libretro.git main"
 rp_module_section="exp"
 
 function sources_lr-gam8() {
