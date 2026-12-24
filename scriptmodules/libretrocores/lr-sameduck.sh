@@ -8,7 +8,7 @@ rp_module_id="lr-sameduck"
 rp_module_desc="Creatronic MegaDuc Libretro Core"
 rp_module_help="ROM Extensions: .bin .zip\n\nCopy Megaduck ROMs To: ${romdir}/megaduck"
 rp_module_licence="MIT https://github.com/libretro/sameduck?tab=MIT-1-ov-file"
-rp_module_repo="git https://github.com/libretro/sameduck.git"
+rp_module_repo="git https://github.com/libretro/sameduck.git SameDuck-libretro"
 rp_module_section="opt"
 
 function depends_lr-sameduck() {
