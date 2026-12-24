@@ -6,9 +6,9 @@
 
 rp_module_id="lr-jaxe"
 rp_module_desc="A fully-featured, cross platform XO-CHIP/S-CHIP/CHIP-8 emulator written in C and SDL. Libretro"
-rp_module_help="ROM Extensions: .ch8\n\nCopy Chip-8 ROMs To: ${romdir}/lr-jaxe"
+rp_module_help="ROM Extensions: .ch8\n\nCopy Chip-8 ROMs To: ${romdir}chip8"
 rp_module_licence="https://github.com/WizzardSK/jaxe-libretro?tab=License-1-ov-file"
-rp_module_repo="git https://github.com/seriamaugenlicher/gloopy.git main"
+rp_module_repo="git https://github.com/WizzardSK/jaxe-libretro.git main"
 rp_module_section="exp"
 
 function sources_lr-jaxe() {
