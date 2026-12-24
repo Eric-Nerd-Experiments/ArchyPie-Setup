@@ -10,7 +10,7 @@
 #
 
 rp_module_id="lr-uw8"
-rp_module_desc="WebAssembly (WASM-4)"
+rp_module_desc="A libretro port of the microw8 fantasy console based on wasm3"
 rp_module_help="ROM Extensions: .wasm .uw8 .zip .7z"
 rp_module_repo="git https://github.com/libretro/uw8-libretro.git main"
 rp_module_section="exp"
