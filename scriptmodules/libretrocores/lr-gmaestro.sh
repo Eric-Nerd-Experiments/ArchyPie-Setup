@@ -7,7 +7,7 @@
 rp_module_id="lr-gmaestro"
 rp_module_desc="Hartung Game Master Libretro Core"
 rp_module_help="ROM Extensions: .bin .zip\n\nCopy Gamemaster ROMs To: ${romdir}/gmaster copy BIOS to${biosdir}/gmaster  "
-rp_module_licence="GPL2https://github.com/RetrogamingNaBalkone/GMaestro?tab=GPL-2.0-1-ov-file"
+rp_module_licence="GPL2 https://github.com/RetrogamingNaBalkone/GMaestro?tab=GPL-2.0-1-ov-file"
 rp_module_repo="git https://github.com/RetrogamingNaBalkone/GMaestro.git main"
 rp_module_section="main"
 
