@@ -6,7 +6,7 @@
 
 rp_module_id="lr-amiarcadia"
 rp_module_desc="A libretro core for emulating Signetics 2650 CPU-based systems, based on DroidArcadia by James Jacobs."
-rp_module_help="ROM Extensions: .bin .tvc .zip\n\nCopy Gamemaster ROMs To: ${romdir}/gamate copy BIOS to${biosdir}/gamate  "
+rp_module_help="ROM Extensions: .bin .tvc .zip\n\nCopy arcadia ROMs To: ${romdir}/arcadia"
 rp_module_licence="Non-commercial use only."
 rp_module_repo="git https://github.com/warmenhoven/amiarcadia.git main"
 rp_module_section="exp"
