@@ -17,8 +17,7 @@ function sources_lr-mesence() {
 }
 
 function build_lr-mesence() {
-    make -C Libretro clean
-    make -C Libretro
+    make -f Makefile.libretro
     md_ret_require="${md_build}/mesen2_libretro.so"
 }
 
