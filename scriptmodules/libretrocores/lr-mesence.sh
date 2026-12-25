@@ -4,7 +4,7 @@
 #
 # Please see the LICENSE file at the top-level directory of this distribution.
 
-rp_module_id="lr-mesencece"
+rp_module_id="lr-mesence"
 rp_module_desc="Multi-system emulator (NES, SNES, GB, GBA, PCE, SMS/GG, WS)  Libretro Core"
 rp_module_help="ROM Extensions: .7z .fds .nes .unf .unif .zip\n\nCopy NES ROMs To: ${romdir}/nes\n\nCopy Famicom ROMs To: ${romdir}/fds\n\nCopy BIOS File: disksys.rom To: ${biosdir}/fds\n\nCopy Famicom Disk System BIOS File: disksys.rom To: ${biosdir}/fds\n\nOPTIONAL: Copy HD Packs & Custom Palettes To The Relevant BIOS Directory"
 rp_module_licence="GPL3 https://raw.githubusercontent.com/libretro/Mesen/master/LICENSE"

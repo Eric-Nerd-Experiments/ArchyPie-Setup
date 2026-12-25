@@ -16,14 +16,14 @@ function sources_lr-geartowns() {
 }
 
 function build_lr-geartowns() {
-    cd /platforms/libretro
+    cd "${md_build}"/platforms/libretro
     make 
     md_ret_require="${md_build}/platforms/libretro/geartowns_libretro.so"
 }
 
 function install_lr-geartowns() {
     md_ret_files=(
-        '/platforms/libretro/geartowns_libretro.so'
+        '${md_build}/platforms/libretro/geartowns_libretro.so'
        
     )
 }
