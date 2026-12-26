@@ -59,6 +59,9 @@ function configure_xroar() {
     local systems=(
         'coco'
         'dragon32'
+		'coco3'
+		'mc10'
+		'alice'
     )
 
     moveConfigDir "${arpdir}/${md_id}" "${md_conf_root}/dragon32/${md_id}"
@@ -76,8 +79,10 @@ function configure_xroar() {
     addEmulator 1 "${md_id}-dragon32" "dragon32" "${md_inst}/bin/${md_id} ${params[*]} -machine dragon32 -rompath ${biosdir}/dragon32 -run %ROM%"
     addEmulator 1 "${md_id}-cocous"   "coco"     "${md_inst}/bin/${md_id} ${params[*]} -machine cocous -rompath ${biosdir}/coco -run %ROM%"
     addEmulator 0 "${md_id}-coco"     "coco"     "${md_inst}/bin/${md_id} ${params[*]} -machine coco -rompath ${biosdir}/coco -run %ROM%"
-    addEmulator 0 "${md_id}-coco3us"  "coco"     "${md_inst}/bin/${md_id} ${params[*]} -machine coco3 -rompath ${biosdir}/coco -run %ROM%"
-    addEmulator 0 "${md_id}-coco3"    "coco"     "${md_inst}/bin/${md_id} ${params[*]} -machine coco3p -rompath ${biosdir}/coco  -run %ROM%"
+    addEmulator 1 "${md_id}-coco3us"  "coco3"     "${md_inst}/bin/${md_id} ${params[*]} -machine coco3 -rompath ${biosdir}/coco -run %ROM%"
+    addEmulator 0 "${md_id}-coco3"    "coco3"     "${md_inst}/bin/${md_id} ${params[*]} -machine coco3p -rompath ${biosdir}/coco  -run %ROM%"
+	addEmulator 1 "${md_id}-mc10"  "mc10"     "${md_inst}/bin/${md_id} ${params[*]} -machine mc10 -rompath ${biosdir}/coco -run %ROM%"
+	addEmulator 1 "${md_id}-alice"  "alice"     "${md_inst}/bin/${md_id} ${params[*]} -machine alice -rompath ${biosdir}/coco -run %ROM%"
 
     for system in "${systems[@]}"; do
         addSystem "${system}"

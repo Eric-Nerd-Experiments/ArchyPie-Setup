@@ -72,6 +72,10 @@ function configure_zesarux() {
         'amstradcpc'
         'samcoupe'
         'zxspectrum'
+		'ql'
+		'pcw'
+		'jupiter-ace'
+		'zxnext'
     )
 
     moveConfigDir "${arpdir}/${md_id}" "${md_conf_root}/zxspectrum/${md_id}"
