@@ -14,8 +14,8 @@ rp_module_section="main"
 function sources_lr-atari800() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
+    # # Set Default Config Path(s)
+    # applyPatch "${md_data}/01_set_default_config_path.patch"
 }
 
 function build_lr-atari800() {
@@ -34,6 +34,8 @@ function configure_lr-atari800() {
     local systems=(
         'atari800'
         'atari5200'
+		'atari5200h'
+        'atari5200-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

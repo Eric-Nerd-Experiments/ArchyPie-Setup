@@ -150,6 +150,7 @@ function sources_mupen64plus() {
 
     # Set Default Config Path(s)
     applyPatch "${md_data}/01_set_default_config_path.patch"
+	sed -i 's/zstd::libzstd_static/zstd::libzstd_shared/g' GLideN64/src/GLideNHQ/CMakeLists.txt
 }
 
 function build_mupen64plus() {
@@ -177,6 +178,7 @@ function build_mupen64plus() {
 
     # Build GLideN64
     echo "***Building GLideN64***"
+	pushd "${md_build}/GLideN64/projects/cmake"
 
     params=("-DMUPENPLUSAPI=ON" "-DVEC4_OPT=ON" "-DUSE_SYSTEM_LIBS=ON")
     isPlatform "armv8" && params+=("-DCRC_ARMV8=ON")
@@ -185,26 +187,14 @@ function build_mupen64plus() {
     isPlatform "neon" && params+=("-DNEON_OPT=ON")
     isPlatform "x86" && params+=("-DCRC_OPT=ON")
 
-    cmake . \
-        -B"GLideN64/build" \
-        -G"Ninja" \
-        -S"GLideN64/src" \
-        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_C_COMPILER="clang" \
-        -DCMAKE_CXX_COMPILER="clang++" \
-        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
-        "${params[@]}" \
-        -Wno-dev
-    ninja -C GLideN64/build clean
-    ninja -C GLideN64/build
+    cmake "${params[@]}" ../../src/
+    make
+    popd
 
     rpSwap off
 
     md_ret_require=(
-        'GLideN64/build/plugin/Release/mupen64plus-video-GLideN64.so'
+        'GLideN64/projects/cmake/plugin/Release/mupen64plus-video-GLideN64.so'
         'mupen64plus-audio-sdl/projects/unix/mupen64plus-audio-sdl.so'
         'mupen64plus-core/projects/unix/libmupen64plus.so.2.0.0'
         'mupen64plus-input-sdl/projects/unix/mupen64plus-input-sdl.so'
@@ -242,7 +232,7 @@ function install_mupen64plus() {
         fi
     done
     cp "${md_build}/GLideN64/ini/GLideN64.custom.ini" "${md_inst}/share/mupen64plus"
-    cp "${md_build}/GLideN64/build/plugin/Release/mupen64plus-video-GLideN64.so" "${md_inst}/lib/mupen64plus"
+    cp "${md_build}/GLideN64/projects/cmake/plugin/Release/mupen64plus-video-GLideN64.so" "${md_inst}/lib/mupen64plus"
     cp "${md_build}/GLideN64_config_version.ini" "${md_inst}/share/mupen64plus"
     # Remove Default 'InputAutoCfg.ini', 'inputconfigscript' Writes A Clean File
     rm -f "${md_inst}/share/mupen64plus/InputAutoCfg.ini"

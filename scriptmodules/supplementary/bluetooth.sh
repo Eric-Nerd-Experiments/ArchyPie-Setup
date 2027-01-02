@@ -13,9 +13,9 @@ function _update_hook_bluetooth() {
     mode="$(_get_connect_mode)"
 
     # Install The latest Dependencies & Update 'systemd' Script
-    if [[ "${mode}" != "default" ]]; then
+    if [[ "$mode" != "default" ]]; then
         ! hasPackage "bluez-tools" && depends_bluetooth
-        connect_mode_set_bluetooth "${mode}"
+        connect_mode_set_bluetooth "$mode"
     fi
 }
 
@@ -35,22 +35,23 @@ function depends_bluetooth() {
 
 function _get_connect_mode() {
     # Get Bluetooth Config
-    iniConfig "=" '"' "${configdir}/all/bluetooth.cfg"
+    iniConfig "=" '"' "$configdir/all/bluetooth.cfg"
     iniGet "connect_mode"
-    if [[ -n "${ini_value}" ]]; then
-        echo "${ini_value}"
+    if [[ -n "$ini_value" ]]; then
+        echo "$ini_value"
     else
         echo "default"
     fi
 }
 
 function get_script_bluetooth() {
-    name="${1}"
-    if ! which "${name}"; then
-        [[ "${name}" == "bluez-test-input" ]] && name="bluez-test-device"
-        name="${md_data}/${name}"
+    name="$1"
+    if ! which "$name"; then
+        [[ "$name" == "bluez-test-input" ]] && name="bluez-test-device"
+        name="$md_data/$name"
     fi
-    echo "${name}"
+    echo "$name"
+}
 }
 
 function _slowecho_bluetooth() {
@@ -58,7 +59,7 @@ function _slowecho_bluetooth() {
 
     IFS=$'\n'
     for line in $(echo -e "${1}"); do
-        echo -e "${line}"
+        echo -e "$line"
         sleep 1
     done
     unset IFS
@@ -66,25 +67,24 @@ function _slowecho_bluetooth() {
 
 function bluez_cmd_bluetooth() {
     # Create A Named Pipe & fd For Input For 'bluetoothctl'
-    local fifo
-    fifo="$(mktemp -u)"
-    mkfifo "${fifo}"
-    exec 3<>"${fifo}"
+    local fifo="$(mktemp -u)"
+    mkfifo "$fifo"
+    exec 3<>"$fifo"
     local line
     while true; do
         _slowecho_bluetooth "${1}" >&3
         # Collect Output For Specified Amount Of Time, Then Echo It
         while read -r line; do
-            printf '%s\n' "${line}"
-            # (Slow) Reply To Any Optional Challenges
-            if [[ -n "${3}" && "${line}" =~ ${3} ]]; then
-                _slowecho_bluetooth "${4}" >&3
+            printf '%s\n' "$line"
+            # (slow) reply to any optional challenges
+            if [[ -n "$3" && "$line" =~ $3 ]]; then
+                _slowecho_bluetooth "$4" >&3
             fi
         done
         _slowecho_bluetooth "quit\n" >&3
         break
-    # Read From 'bluetoothctl' Buffered Line By Line
-    done < <(timeout "${2}" stdbuf -oL bluetoothctl --agent=NoInputNoOutput <&3)
+    # read from bluetoothctl buffered line by line
+    done < <(timeout "$2" stdbuf -oL bluetoothctl --agent=NoInputNoOutput <&3)
     exec 3>&-
 }
 
@@ -96,31 +96,36 @@ function list_available_bluetooth() {
     declare -A paired=()
     declare -A found=()
 
-    # Get An 'asc' Array Of Paired MAC Addresses
-    while read -r mac; read -r name; do
-        paired+=(["${mac}"]="${name}")
+     # get an asc array of paired mac addresses
+    while read mac; read name; do
+        paired+=(["$mac"]="$name")
     done < <(list_paired_bluetooth)
 
-    # Dualshock Controller: Add USB Pairing Information
-    [[ -n "$(lsmod | grep hid_sony)" ]] && info_text="Searching ...\n\nDualShock Registration: While this text is visible, unplug the controller, press the PS/SHARE button, and then replug the controller."
+    # sixaxis: add USB pairing information
+    [[ -n "$(lsmod | grep hid_sony)" ]] && info_text="Searching ...\n\nDualShock registration: while this text is visible, unplug the controller, press the PS/SHARE button, and then replug the controller."
+    # sixaxis: configure workaround for PS3 when we detect one
+    if cat /proc/bus/input/devices | grep Name | grep -qE "(Sony )?PLAY.*3" ; then
+        _bonded_fix_bluetooth "add"
+        systemctl -q is-active bluetooth.service && systemctl restart bluetooth.service
+    fi
 
-    dialog --backtitle "${__backtitle}" --infobox "${info_text}" 7 60 >/dev/tty
-    if hasPackage bluez; then
-        # Dualshock Controller: Reply To Authorization Challenge On USB Cable Connect
-        while read -r mac; read -r name; do
-            found+=(["${mac}"]="${name}")
+    dialog --backtitle "$__backtitle" --infobox "$info_text" 7 60 >/dev/tty
+    if hasPackage bluez 5; then
+        # sixaxis: reply to authorization challenge on USB cable connect
+        while read mac; read name; do
+            found+=(["$mac"]="$name")
        done < <(bluez_cmd_bluetooth "default-agent\nscan on" "15" "Authorize service$" "yes" >/dev/null; bluez_cmd_bluetooth "devices" "3" | grep "^Device " | cut -d" " -f2,3- | sed 's/ /\n/')
     else
         while read -r; read -r mac; read -r name; do
-            found+=(["${mac}"]="${name}")
+           found+=(["$mac"]="$name")
         done < <(hcitool scan --flush | tail -n +2 | sed 's/\t/\n/g')
     fi
 
     # Display Any Found Addresses That Are Not Already Paired
-    for mac in "${!found[@]}"; do
-        if [[ -z "${paired[${mac}]}" ]]; then
-            echo "${mac}"
-            echo "${found[${mac}]}"
+   for mac in "${!found[@]}"; do
+        if [[ -z "${paired[$mac]}" ]]; then
+            echo "$mac"
+            echo "${found[$mac]}"
         fi
     done
 }
@@ -128,23 +133,23 @@ function list_available_bluetooth() {
 function list_registered_bluetooth() {
     local line
     while read -r line; do
-        if [[ "${line}" =~ ^(.+)\ \((.+)\)$ ]]; then
-            echo "${BASH_REMATCH[2]}"
-            echo "${BASH_REMATCH[1]}"
+       if [[ "$line" =~ ^(.+)\ \((.+)\)$ ]]; then
+            echo ${BASH_REMATCH[2]}
+            echo ${BASH_REMATCH[1]}
         fi
     done < <(bt-device --list 2>/dev/null)
 }
 
 function _devices_grep_bluetooth() {
     declare -A devices=()
-    local pattern="${1}"
+    local pattern="$1"
 
     local mac
     local name
-    while read -r mac; read -r name; do
-        if bt-device --info "${mac}" 2>/dev/null | grep -q "${pattern}"; then
-            echo "${mac}"
-            echo "${name}"
+    while read mac; read name; do
+        if bt-device --info "$mac" 2>/dev/null | grep -q "$pattern"; then
+            echo "$mac"
+            echo "$name"
         fi
     done < <(list_registered_bluetooth)
 }
@@ -165,16 +170,16 @@ function status_bluetooth() {
     local name
 
     while read -r mac; read -r name; do
-        paired+="${mac} - ${name}\n"
+        paired+="$mac - $name\n"
     done < <(list_paired_bluetooth)
-    [[ -z "${paired}" ]] && paired="There Are No Paired Devices"
+    [[ -z "$paired" ]] && paired="There are no paired devices"
 
-    while read -r mac; read -r name; do
-        connected+="${mac} - ${name}\n"
+    while read mac; read name; do
+        connected+="$mac - $name\n"
     done < <(list_connected_bluetooth)
-    [[ -z "${connected}" ]] && connected="There Are No Connected Devices"
+    [[ -z "$connected" ]] && connected="There are no connected devices"
 
-    echo -e "Paired Devices:\n\n${paired}\nConnected Devices:\n\n${connected}"
+    echo -e "Paired Devices:\n\n$paired\nConnected Devices:\n\n$connected"
 }
 
 function remove_device_bluetooth() {
@@ -186,28 +191,28 @@ function remove_device_bluetooth() {
 
     # Show Paired Devices First
     while read -r mac; read -r name; do
-        devices+=(["${mac}"]="${name}")
-        options+=("${mac}" "${name}")
+       devices+=(["$mac"]="$name")
+        options+=("$mac" "$name")
     done < <(list_paired_bluetooth)
 
     # Then List All Other Devices Known
     while read -r mac; read -r name; do
-        if [[ -z "${devices[${mac}]}" ]]; then
-            devices+=(["${mac}"]="${name}")
-            options+=("${mac}" "${name}")
+        if [[ -z "${devices[$mac]}" ]]; then
+           devices+=(["$mac"]="$name")
+            options+=("$mac" "$name")
         fi
     done < <(list_registered_bluetooth)
 
     if [[ ${#devices[@]} -eq 0 ]] ; then
         printMsgs "dialog" "There Are No Devices To Remove"
     else
-        local cmd=(dialog --backtitle "${__backtitle}" --menu "Please Choose The Bluetooth Device You Would Like To Remove" 22 76 16)
+        local cmd=(dialog --backtitle "$__backtitle" --menu "Please Choose The Bluetooth Device You Would Like To Remove" 22 76 16)
         choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-        [[ -z "${choice}" ]] && return
+        [[ -z "$choice" ]] && return
 
         local out
         out=$(bt-device --remove "${choice}" 2>&1)
-        if [[ "${?}" -eq 0 ]] ; then
+        if [[ "$?" -eq 0 ]] ; then
             printMsgs "dialog" "Device Removed"
         else
             printMsgs "dialog" "Error Removing Device:\n\n${out}"
@@ -222,8 +227,8 @@ function pair_bluetooth() {
     local options=()
 
     while read -r mac; read -r name; do
-        devices+=(["${mac}"]="${name}")
-        options+=("${mac}" "${name}")
+         devices+=(["$mac"]="$name")
+        options+=("$mac" "$name")
     done < <(list_available_bluetooth)
 
     if [[ ${#devices[@]} -eq 0 ]] ; then
@@ -233,23 +238,23 @@ function pair_bluetooth() {
 
     local cmd=(dialog --backtitle "${__backtitle}" --menu "Please Choose The Bluetooth Device You Would Like To Connect To" 22 76 16)
     choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-    [[ -z "${choice}" ]] && return
+    [[ -z "$choice" ]] && return
 
-    mac="${choice}"
-    name="${devices[${choice}]}"
+    mac="$choice"
+    name="${devices[$choice]}"
 
-    if [[ "${name}" =~ "PLAYSTATION(R)3 Controller" ]]; then
-        bt-device --disconnect="${mac}" >/dev/null
-        bt-device --set "${mac}" Trusted 1 >/dev/null
-        if [[ "${?}" -eq 0 ]]; then
-            printMsgs "dialog" "Successfully Authenticated ${name} (${mac}).\n\nYou Can Now Remove The USB Cable."
+    if [[ "$name" =~ "PLAYSTATION(R)3 Controller" ]]; then
+        bt-device --disconnect="$mac" >/dev/null
+        bt-device --set "$mac" Trusted 1 >/dev/null
+        if [[ "$?" -eq 0 ]]; then
+            printMsgs "dialog" "Successfully authenticated $name ($mac).\n\nYou can now remove the USB cable."
         else
-            printMsgs "dialog" "Unable To Authenticate ${name} (${mac}).\n\nPlease Try To Pair The Device Again, Making Sure To Follow The On-Screen Steps Exactly."
+            printMsgs "dialog" "Unable To Authenticate $name ($mac)).\n\nPlease Try To Pair The Device Again, Making Sure To Follow The On-Screen Steps Exactly."
         fi
         return
     fi
 
-    local cmd=(dialog --backtitle "${__backtitle}" --menu "Please Choose The Security Mode - Try The First One, Then Second If That Fails" 22 76 16)
+    local cmd=(dialog --backtitle "$__backtitle" --menu "Please Choose The Security Mode - Try The First One, Then Second If That Fails" 22 76 16)
     options=(
         1 "DisplayYesNo"
         2 "KeyboardDisplay"
@@ -258,34 +263,33 @@ function pair_bluetooth() {
         5 "KeyboardOnly"
     )
     choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-    [[ -z "${choice}" ]] && return
+   [[ -z "$choice" ]] && return
 
     local mode="${options[choice*2-1]}"
 
     # Create A Named Pipe & fd For Input For 'bluez-simple-agent'
-    local fifo
-    fifo="$(mktemp -u)"
-    mkfifo "${fifo}"
-    exec 3<>"${fifo}"
+    local fifo="$(mktemp -u)"
+    mkfifo "$fifo"
+    exec 3<>"$fifo"
     local line
     local pin
     local error=""
     local skip_connect=0
     while read -r line; do
-        case "${line}" in
+        case "$line" in
             "RequestPinCode"*)
-                cmd=(dialog --nocancel --backtitle "${__backtitle}" --menu "Please Choose A PIN" 22 76 16)
+                cmd=(dialog --nocancel --backtitle "$__backtitle" --menu "Please Choose A PIN" 22 76 16)
                 options=(
                     1 "PIN 0000"
                     2 "Enter Own PIN"
                 )
                 choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
                 pin="0000"
-                if [[ "${choice}" == "2" ]]; then
-                    pin=$(dialog --backtitle "${__backtitle}" --inputbox "Please Enter A PIN" 10 60 2>&1 >/dev/tty)
+                if [[ "$choice" == "2" ]]; then
+                    pin=$(dialog --backtitle "$__backtitle" --inputbox "Please Enter A PIN" 10 60 2>&1 >/dev/tty)
                 fi
                 dialog --backtitle "${__backtitle}" --infobox "Please Enter PIN ${pin} On Your Bluetooth Device" 10 60
-                echo "${pin}" >&3
+                echo "$pin" >&3
                 # Read "Enter PIN Code:"
                 read -r -n 15 line
                 ;;
@@ -299,36 +303,36 @@ function pair_bluetooth() {
             "DisplayPasskey"*|"DisplayPinCode"*)
                 # Extract Key From End Of Line
                 # DisplayPasskey (/org/bluez/1284/hci0/dev_01_02_03_04_05_06, 123456)
-                [[ "${line}" =~ ,\ (.+)\) ]] && pin=${BASH_REMATCH[1]}
-                dialog --backtitle "${__backtitle}" --infobox "Please Enter PIN ${pin} On Your Bluetooth Device" 10 60
+                [[ "$line" =~ ,\ (.+)\) ]] && pin=${BASH_REMATCH[1]}
+                dialog --backtitle "$__backtitle" --infobox "Please Enter PIN $pin On Your Bluetooth Device" 10 60
                 ;;
             "Creating device failed"*)
-                error="${line}"
+                error="$line"
                 ;;
         esac
-    # Read From Bluez-Simple-Agent Buffered Line By Line
-    done < <(stdbuf -oL "$(get_script_bluetooth bluez-simple-agent)" -c "${mode}" hci0 "${mac}" <&3)
+    # read from bluez-simple-agent buffered line by line
+    done < <(stdbuf -oL $(get_script_bluetooth bluez-simple-agent) -c "$mode" hci0 "$mac" <&3)
     exec 3>&-
-    rm -f "${fifo}"
+    rm -f "$fifo"
 
-    if [[ "${skip_connect}" -eq 1 ]]; then
-        if hcitool con | grep -q "${mac}"; then
-            printMsgs "dialog" "Successfully Paired & Connected To ${mac}"
+    if [[ "$skip_connect" -eq 1 ]]; then
+        if hcitool con | grep -q "$mac"; then
+            printMsgs "dialog" "Successfully paired and connected to $mac"
             return 0
         else
-            printMsgs "dialog" "Unable To Connect To Bluetooth Device. Please Try Pairing With The Commandline Tool 'bluetoothctl'"
+            printMsgs "dialog" "Unable to connect to bluetooth device. Please try pairing with the commandline tool 'bluetoothctl'"
             return 1
         fi
     fi
 
-    if [[ -z "${error}" ]]; then
-        error=$(bt-device --set "${mac}" Trusted 1 2>&1)
-        if [[ "${?}" -eq 0 ]] ; then
+    if [[ -z "$error" ]]; then
+        error=$(bt-device --set "$mac" Trusted 1 2>&1)
+        if [[ "$?" -eq 0 ]] ; then
             return 0
         fi
     fi
 
-    printMsgs "dialog" "An Error Occurred Connecting To The Bluetooth Device (${error})"
+    printMsgs "dialog" "An Error Occurred Connecting To The Bluetooth Device ($error)"
     return 1
 }
 
@@ -338,24 +342,24 @@ function udev_bluetooth() {
     local name
     local options=()
     while read -r mac; read -r name; do
-        devices+=(["${mac}"]="${name}")
-        options+=("${mac}" "${name}")
+        devices+=(["$mac"]="$name")
+        options+=("$mac" "$name")
     done < <(list_paired_bluetooth)
 
     if [[ ${#devices[@]} -eq 0 ]] ; then
         printMsgs "dialog" "There Are No Paired Bluetooth Devices"
     else
-        local cmd=(dialog --backtitle "${__backtitle}" --menu "Please Choose The Bluetooth Device You Would Like To Create A udev Rule For" 22 76 16)
+        local cmd=(dialog --backtitle "$__backtitle" --menu "Please Choose The Bluetooth Device You Would Like To Create A udev Rule For" 22 76 16)
         choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-        [[ -z "${choice}" ]] && return
-        name="${devices[${choice}]}"
+        [[ -z "$choice" ]] && return
+        name="${devices[$choice]}"
         local config="/etc/udev/rules.d/99-bluetooth.rules"
-        if ! grep -q "${name}" "${config}"; then
-            local line="SUBSYSTEM==\"input\", ATTRS{name}==\"${name}\", MODE=\"0666\", ENV{ID_INPUT_JOYSTICK}=\"1\""
-            addLineToFile "${line}" "${config}"
-            printMsgs "dialog" "Added ${line} To ${config}\n\nPlease Reboot For The Configuration To Take Effect"
+        if ! grep -q "$name" "$config"; then
+            local line="SUBSYSTEM==\"input\", ATTRS{name}==\"$name\", MODE=\"0666\", ENV{ID_INPUT_JOYSTICK}=\"1\""
+            addLineToFile "$line" "$config"
+            printMsgs "dialog" "Added $line to $config\n\nPlease reboot for the configuration to take effect."
         else
-            printMsgs "dialog" "An Entry Already Exists For ${name} In ${config}"
+            printMsgs "dialog" "An entry already exists for $name in $config"
         fi
     fi
 }
@@ -364,16 +368,15 @@ function connect_bluetooth() {
     local mac
     local name
     while read -r mac; read -r name; do
-        bt-device --connect "${mac}" 2>/dev/null
+        bt-device --connect "$mac" 2>/dev/null
     done < <(list_paired_bluetooth)
 }
 
 function connect_mode_gui_bluetooth() {
-    local mode
-    mode="$(_get_connect_mode)"
-    [[ -z "${mode}" ]] && mode="default"
+    local mode="$(_get_connect_mode)"
+    [[ -z "$mode" ]] && mode="default"
 
-    local cmd=(dialog --backtitle "${__backtitle}" --default-item "${mode}" --menu "Choose A Connect Mode" 22 76 16)
+    local cmd=(dialog --backtitle "$__backtitle" --default-item "$mode" --menu "Choose a connect mode" 22 76 16)
 
     local options=(
         default "Bluetooth Stack Default Behaviour (Recommended)"
@@ -381,55 +384,53 @@ function connect_mode_gui_bluetooth() {
         background "Force Connecting To Devices In The Background"
     )
 
-    local choice
-    choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-    [[ -n "${choice}" ]] && connect_mode_set_bluetooth "${choice}"
+    local choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
+    [[ -n "$choice" ]] && connect_mode_set_bluetooth "$choice"
 }
 
 function connect_mode_set_bluetooth() {
-    local mode="${1}"
-    [[ -z "${mode}" ]] && mode="default"
+    local mode="$1"
+    [[ -z "$mode" ]] && mode="default"
 
     local config="/etc/systemd/system/connect-bluetooth.service"
-    case "${mode}" in
+    case "$mode" in
         boot|background)
-            mkdir -p "${md_inst}"
-            sed -e "s#CONFIGDIR#${configdir}#" -e "s#ROOTDIR#${rootdir#}" "${md_data}/connect.sh" >"${md_inst}/connect.sh"
-            chmod a+x "${md_inst}/connect.sh"
-            cat > "${config}" << _EOF_
+            mkdir -p "$md_inst"
+            sed -e "s#CONFIGDIR#$configdir#" -e "s#ROOTDIR#$rootdir#" "$md_data/connect.sh" >"$md_inst/connect.sh"
+            chmod a+x "$md_inst/connect.sh"
+            cat > "$config" << _EOF_
 [Unit]
 Description=Connect Bluetooth
 
 [Service]
 Type=simple
-ExecStart=nice -n19 "${md_inst}/connect.sh"
+ExecStart=nice -n19 "$md_inst/connect.sh"
 
 [Install]
 WantedBy=multi-user.target
 _EOF_
-            systemctl enable "${config}"
+            systemctl enable "$config"
             ;;
         default)
             if systemctl is-enabled connect-bluetooth 2>/dev/null | grep -q "enabled"; then
-               systemctl disable "${config}"
+               systemctl disable "$config"
             fi
-            rm -f "${config}"
-            rm -rf "${md_inst}"
+            rm -f "$config"
+            rm -rf "$md_inst"
             ;;
     esac
-    iniConfig "=" '"' "${configdir}/all/bluetooth.cfg"
-    iniSet "connect_mode" "${mode}"
-    chown "${__user}":"${__group}" "${configdir}/all/bluetooth.cfg"
+    iniConfig "=" '"' "$configdir/all/bluetooth.cfg"
+    iniSet "connect_mode" "$mode"
+    chown "$__user":"$__group" "$configdir/all/bluetooth.cfg"
 }
 
 function gui_bluetooth() {
     addAutoConf "8bitdo_hack" 0
 
     while true; do
-        local connect_mode
-        connect_mode="$(_get_connect_mode)"
+        local connect_mode="$(_get_connect_mode)"
 
-        local cmd=(dialog --backtitle "${__backtitle}" --menu "Configure Bluetooth Devices" 22 76 16)
+        local cmd=(dialog --backtitle "$__backtitle" --menu "Configure Bluetooth Devices" 22 76 16)
         local options=(
             P "Pair & Connect To Bluetooth Device"
             X "Remove Bluetooth Device"
@@ -448,10 +449,9 @@ function gui_bluetooth() {
             options+=(8 "8Bitdo Mapping Hack (OFF - New Firmware)")
         fi
 
-        local choice
-        choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-        if [[ -n "${choice}" ]]; then
-            case "${choice}" in
+        local choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
+        if [[ -n "$choice" ]]; then
+            case "$choice" in
                 P)
                     pair_bluetooth
                     ;;
@@ -472,7 +472,7 @@ function gui_bluetooth() {
                     ;;
                 8)
                     atebitdo="$((atebitdo ^ 1))"
-                    setAutoConf "8bitdo_hack" "${atebitdo}"
+                    setAutoConf "8bitdo_hack" "$atebitdo"
                     ;;
             esac
         fi

@@ -104,7 +104,7 @@ function gui_configure_backends() {
     _list_backends "$id"
 
     while true; do
-        local current="$(getBackend "${id}")"
+        local current="$(getBackend "$id")"
         local options=()
         local selected
         local backend

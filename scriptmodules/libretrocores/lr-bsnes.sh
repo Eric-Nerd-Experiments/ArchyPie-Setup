@@ -28,12 +28,26 @@ function install_lr-bsnes() {
 }
 
 function configure_lr-bsnes() {
+ 	local systems=(
+        'satellaview'
+        'sfc'
+        'snes'
+        'snesh'
+        'snes-unl'
+        'snes-hb'
+        'sufami'
+        'snes-msu1'
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "snes"
-        defaultRAConfig "snes"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 1 "${md_id}" "snes" "${md_inst}/bsnes_libretro.so"
-
-    addSystem "snes"
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/bsnes_libretro.so"
+        addSystem "${system}"
+    done
 }

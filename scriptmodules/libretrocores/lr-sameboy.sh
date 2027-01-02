@@ -43,6 +43,12 @@ function configure_lr-sameboy() {
     local systems=(
         'gb'
         'gbc'
+		'gbh'
+        'gbch'
+		'gb-japan'
+        'gbc-japan'
+		'gb-hb'
+        'gbc-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

@@ -30,6 +30,10 @@ function configure_lr-fceumm() {
     local systems=(
         'fds'
         'nes'
+		'famicom'
+        'nesh'
+		'nes-hb'
+        'nes-unl'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

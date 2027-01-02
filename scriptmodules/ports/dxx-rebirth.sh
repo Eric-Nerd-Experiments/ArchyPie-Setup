@@ -63,20 +63,20 @@ function build_dxx-rebirth() {
 }
 
 function install_dxx-rebirth() {
-    mv -f "${md_build}/d1x-rebirth/INSTALL.txt"       "${md_build}/d1x-rebirth/D1X-INSTALL.txt"
+    mv -f "${md_build}/INSTALL.markdown"       "${md_build}/d1x-rebirth/INSTALL.md"
     mv -f "${md_build}/d1x-rebirth/RELEASE-NOTES.txt" "${md_build}/d1x-rebirth/D1X-RELEASE-NOTES.txt"
-    mv -f "${md_build}/d2x-rebirth/INSTALL.txt"       "${md_build}/d2x-rebirth/D2X-INSTALL.txt"
+    
     mv -f "${md_build}/d2x-rebirth/RELEASE-NOTES.txt" "${md_build}/d2x-rebirth/D2X-RELEASE-NOTES.txt"
 
     md_ret_files=(
         'build/d1x-rebirth/d1x-rebirth'
         'build/d2x-rebirth/d2x-rebirth'
         'COPYING.txt'
-        'd1x-rebirth/D1X-INSTALL.txt'
+       'build/d1x-rebirth/INSTALL.md'
         'd1x-rebirth/D1X-RELEASE-NOTES.txt'
         'd1x-rebirth/d1x.ini'
         'd1x-rebirth/README.RPi'
-        'd2x-rebirth/D2X-INSTALL.txt'
+        
         'd2x-rebirth/D2X-RELEASE-NOTES.txt'
         'd2x-rebirth/d2x.ini'
         'GPL-3.txt'

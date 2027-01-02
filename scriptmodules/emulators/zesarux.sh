@@ -33,8 +33,6 @@ function depends_zesarux() {
 function sources_zesarux() {
     gitPullOrClone
 
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
 }
 
 function build_zesarux() {
@@ -48,6 +46,8 @@ function build_zesarux() {
     ! isPlatform "x11" && params+=(--disable-pulse)
 
     cd src || exit
+	export CFLAGS+=" -Wno-error=implicit-function-declaration"
+	export CXXFLAGS+=" -Wno-error=implicit-function-declaration"
     ./configure \
         --prefix "${md_inst}" \
         --enable-sdl2 \
@@ -70,6 +70,11 @@ function configure_zesarux() {
         'amstradcpc'
         'samcoupe'
         'zxspectrum'
+		'ql'
+		'pcw'
+		'jupiter-ace'
+		'zxnext'
+		'z88'
     )
 
     moveConfigDir "${arpdir}/${md_id}" "${md_conf_root}/zxspectrum/${md_id}"
@@ -122,6 +127,10 @@ _EOF_
     addEmulator 1 "${md_id}" "zxspectrum" "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh %ROM%"
     addEmulator 1 "${md_id}" "samcoupe"   "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh --machine Sam %ROM%"
     addEmulator 1 "${md_id}" "amstradcpc" "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh --machine CPC464 %ROM%"
+	addEmulator 1 "${md_id}" "ql" "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh --machine QL %ROM%"
+	addEmulator 1 "${md_id}" "jupiter-ace" "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh --machine ACE %ROM%"
+	addEmulator 1 "${md_id}" "z88" "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh --machine Z88 %ROM%"
+	addEmulator 1 "${md_id}" "zxnext" "bash ${romdir}/zxspectrum/+Start\ ZEsarUX.sh --machine TBBlue %ROM%"
 
     for system in "${systems[@]}"; do
         addSystem "${system}"

@@ -29,6 +29,14 @@ function configure_lr-gambatte() {
     local systems=(
         'gb'
         'gbc'
+		'gb-japan'
+        'gbc-japan'
+		'gbh'
+        'gbch'
+		'gb-unl'
+        'gbc-unl'
+		'gb-hb'
+        'gbc-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

@@ -8,7 +8,7 @@ rp_module_id="lr-np2kai"
 rp_module_desc="NEC PC-9800 Libretro Core"
 rp_module_help="ROM Extensions: .2hd .88d .98d .cmd .d88 .d98 .dup .fdd .fdi .hdd .hdi .hdm .hdn .nhd .tfd .thd .xdf .zip\n\nCopy PC-98 Games To: ${romdir}/pc98\n\nCopy BIOS Files:\n\n2608_bd.wav\n2608_hh.wav\n2608_rim.wav\n2608_sd.wav\n2608_tom.wav\n2608_top.wav\nbios.rom\nFONT.ROM\sound.rom\n\nTo: ${biosdir}/pc98"
 rp_module_licence="MIT https://raw.githubusercontent.com/libretro/NP2kai/master/LICENSE"
-rp_module_repo="git https://github.com/AZO234/NP2kai master"
+rp_module_repo="git https://github.com/libretro/NP2kai"
 rp_module_section="exp"
 
 function sources_lr-np2kai() {
@@ -19,8 +19,9 @@ function sources_lr-np2kai() {
 }
 
 function build_lr-np2kai() {
-    make -C sdl -f Makefile.libretro clean GIT_TAG="master"
-    make -C sdl -f Makefile.libretro GIT_TAG="master"
+
+    make -C sdl clean
+    make -C sdl 
     md_ret_require="${md_build}/sdl/np2kai_libretro.so"
 }
 

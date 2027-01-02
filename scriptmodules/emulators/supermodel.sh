@@ -18,9 +18,6 @@ function depends_supermodel() {
 
 function sources_supermodel() {
     gitPullOrClone
-
-    # Set Default Config Path(s)
-    applyPatch "${md_data}/01_set_default_config_path.patch"
 }
 
 function build_supermodel() {

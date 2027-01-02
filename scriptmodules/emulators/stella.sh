@@ -47,8 +47,14 @@ function configure_stella() {
     moveConfigDir "${arpdir}/${md_id}" "${md_conf_root}/atari2600/${md_id}"
 
     mkRomDir "atari2600"
+	mkRomDir "atari2600h"
+	mkRomDir "atari2600-hb"
 
     addEmulator 1 "${md_id}" "atari2600" "${md_inst}/bin/${md_id} -maxres 320x240 -fullscreen 1 -tia.fsfill 1 %ROM%"
+	addEmulator 1 "${md_id}" "atari2600h" "${md_inst}/bin/${md_id} -maxres 320x240 -fullscreen 1 -tia.fsfill 1 %ROM%"
+	addEmulator 1 "${md_id}" "atari2600-hb" "${md_inst}/bin/${md_id} -maxres 320x240 -fullscreen 1 -tia.fsfill 1 %ROM%"
 
     addSystem "atari2600"
+	addSystem "atari2600h"
+	addSystem "atari2600-hb"
 }

@@ -47,6 +47,8 @@ function build_lr-dolphin() {
         -DENABLE_TESTS="OFF" \
         -DLIBRETRO="ON" \
         -DUSE_DISCORD_PRESENCE="OFF" \
+		-DUSE_SYSTEM_MBEDTLS=OFF \
+		-DUSE_SYSTEM_LIBMGBA=OFF \
         -Wno-dev
     ninja -C build clean
     ninja -C build
@@ -64,6 +66,10 @@ function configure_lr-dolphin() {
     local systems=(
         'gc'
         'wii'
+		'gc-hb'
+		'gc-japan'
+		'wii-hb'
+		'wii-japan'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

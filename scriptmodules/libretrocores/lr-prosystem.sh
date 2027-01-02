@@ -26,13 +26,22 @@ function install_lr-prosystem() {
 }
 
 function configure_lr-prosystem() {
+	local systems=(
+        'atari7800'
+		'atari7800h'
+        'atari7800-hb'
+    )
+
     if [[ "${md_mode}" == "install" ]]; then
-        mkRomDir "atari7800"
-        mkUserDir "${biosdir}/atari7800"
-        defaultRAConfig "atari7800"
+        for system in "${systems[@]}"; do
+            mkRomDir "${system}"
+			mkUserDir "${biosdir}/atari7800"
+			defaultRAConfig "${system}"
+        done
     fi
 
-    addEmulator 1 "${md_id}" "atari7800" "${md_inst}/prosystem_libretro.so"
-
-    addSystem "atari7800"
+    for system in "${systems[@]}"; do
+        addEmulator 1 "${md_id}" "${system}" "${md_inst}/prosystem_libretro.so"
+        addSystem "${system}"
+    done
 }

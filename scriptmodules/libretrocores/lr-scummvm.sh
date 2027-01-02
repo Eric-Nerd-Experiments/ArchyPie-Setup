@@ -28,9 +28,8 @@ function build_lr-scummvm() {
     isPlatform "gles" && gl_platform=OPENGLES2
 
     make -C backends/platform/libretro clean
-    make -C backends/platform/libretro USE_MT32EMU=1 FORCE_${gl_platform}=1
-    make -C backends/platform/libretro datafiles
-
+    make -C backends/platform/libretro USE_MT32EMU=1 FORCE_${gl_platform}=1 all
+    
     md_ret_require="${md_build}/backends/platform/libretro/scummvm_libretro.so"
 }
 

@@ -54,6 +54,7 @@ function build_srb2() {
     cmake . \
         -B"build" \
         -G"Ninja" \
+		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="${md_inst}" \
@@ -75,9 +76,8 @@ function install_srb2() {
     branch="$(_get_branch_srb2)"
 
     md_ret_files=(
-        'assets/installer/music.dta'
-        'assets/installer/patch.pk3'
-        'assets/installer/player.dta'
+        'assets/installer/music.pk3'
+        'assets/installer/characters.pk3'
         'assets/installer/srb2.pk3'
         'assets/installer/zones.pk3'
         'assets/README.txt'

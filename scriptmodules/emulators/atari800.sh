@@ -48,6 +48,8 @@ function configure_atari800() {
     if [[ "${md_mode}" == "install" ]]; then
         mkRomDir "atari800"
         mkRomDir "atari5200"
+		mkRomDir "atari5200h"
+		mkRomDir "atari5200-hb"
         mkUserDir "${biosdir}/atari800"
 
         # Copy Launcher Script
@@ -66,6 +68,8 @@ function configure_atari800() {
     addEmulator 1 "${md_id}-800xl" "atari800" "${md_inst}/atari800.sh %ROM% ${params[*]} -xl"
     addEmulator 1 "${md_id}-130xe" "atari800" "${md_inst}/atari800.sh %ROM% ${params[*]} -xe"
     addEmulator 1 "${md_id}-5200" "atari5200" "${md_inst}/atari800.sh %ROM% ${params[*]} -5200"
+	addEmulator 1 "${md_id}-5200" "atari5200h" "${md_inst}/atari800.sh %ROM% ${params[*]} -5200"
+	addEmulator 1 "${md_id}-5200" "atari5200-hb" "${md_inst}/atari800.sh %ROM% ${params[*]} -5200"
 
     addSystem "atari800"
     addSystem "atari5200"

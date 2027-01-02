@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+# This file is part of the ArchyPie project.
+#
+# Please see the LICENSE file at the top-level directory of this distribution.
+ 
+rp_module_id="extremetuxracer"
+rp_module_desc="ExtremeTuxRacer - Linux verion of Mario cart"
+rp_module_licence="GPL2 https://sourceforge.net/p/extremetuxracer/code/HEAD/tree/trunk/COPYING?format=raw"
+rp_module_section="exp"
+rp_module_flags=""
+ 
+function install_bin_extremetuxracer() {
+   pacmanInstall extremetuxracer
+}
+ 
+function configure_extremetuxracer() {
+    local script="$md_inst/$md_id.sh"
+    moveConfigDir "$home/.etracer" "$md_conf_root/$md_id"
+
+    cat > "$script" << _EOF_
+#!/bin/bash
+pushd "$md_inst"
+"/usr/games/etr" \$*
+popd
+_EOF_
+
+    chmod +x "$script"
+    addPort "$md_id" "extremetuxracer" "ExtremeTuxRacer" "XINIT:$script"
+}

@@ -28,7 +28,13 @@ function install_lr-gearsystem() {
 function configure_lr-gearsystem() {
     local systems=(
         'gamegear'
+		'gamegearh'
+		'gamegear-japan'
+		'gamegear-hb'
         'mastersystem'
+		'mastersystemh'
+		'mastersystem-hb'
+		'markiii'
         'sg-1000'
     )
 
