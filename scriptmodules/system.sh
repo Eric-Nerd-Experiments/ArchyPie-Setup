@@ -157,31 +157,31 @@ function get_os_version() {
     # Make sure lsb_release is installed
     getDepends lsb-release
 
-    # Get: OS distributor ID, description, release & codename
-    local os
-    mapfile -t os < <(lsb_release -idrc | cut -f2)
-    __os_id="${os[0]}"
-    __os_desc="${os[1]}"
-    __os_release="${os[2]}"
-    __os_codename="${os[3]}"
+    # # Get: OS distributor ID, description, release & codename
+    # local os
+    # mapfile -t os < <(lsb_release -idrc | cut -f2)
+    # __os_id="${os[0]}"
+    # __os_desc="${os[1]}"
+    # __os_release="${os[2]}"
+    # __os_codename="${os[3]}"
 
-    local error=""
-    case "$__os_id" in
-        Arch)
-            __platform_flags+=('arch')
-            ;;
-        EndeavourOS)
-            __platform_flags+=('endos')
-            ;;
-        ManjaroLinux*)
-            __platform_flags+=('manjaro')
-            ;;
-        *)
-            error="Unsupported OS! This script is for Arch Linux based systems."
-            ;;
-    esac
+    # local error=""
+    # case "$__os_id" in
+        # Arch)
+            # __platform_flags+=('arch')
+            # ;;
+        # EndeavourOS)
+            # __platform_flags+=('endos')
+            # ;;
+        # ManjaroLinux*)
+            # __platform_flags+=('manjaro')
+            # ;;
+        # *)
+            # error="Unsupported OS! This script is for Arch Linux based systems."
+            # ;;
+    # esac
 
-    [[ -n "$error" ]] && fatalError "$error\n\n$(lsb_release -idrc)"
+    # [[ -n "$error" ]] && fatalError "$error\n\n$(lsb_release -idrc)"
 
     # Configure: Raspberry Pi graphics stack
     isPlatform "rpi" && get_rpi_video
