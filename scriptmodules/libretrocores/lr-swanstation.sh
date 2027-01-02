@@ -50,22 +50,15 @@ function install_lr-swanstation() {
 }
 
 function configure_lr-swanstation() {
-  	local systems=(
-        'psx'
-		'psx-japan'
-        'psx-hb'
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-			mkUserDir "${biosdir}/psx"
-			defaultRAConfig "${system}"
-        done
+        mkRomDir "psx"
+        mkUserDir "${biosdir}/psx"
+        defaultRAConfig "psx"
+
+        isPlatform "rpi2" && setRetroArchCoreOption "swanstation_GPU.Renderer" "Software"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/swanstation_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 0 "${md_id}" "psx" "${md_inst}/swanstation_libretro.so" 
+
+    addSystem "psx"
 }

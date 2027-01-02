@@ -43,22 +43,13 @@ function install_lr-pcsx-rearmed() {
 }
 
 function configure_lr-pcsx-rearmed() {
-  	local systems=(
-        'psx'
-		'psx-japan'
-        'psx-hb'
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-			mkUserDir "${biosdir}/psx"
-			defaultRAConfig "${system}"
-        done
+        mkRomDir "psx"
+        mkUserDir "${biosdir}/psx"
+        defaultRAConfig "psx"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/pcsx_rearmed_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 1 "${md_id}" "psx" "${md_inst}/pcsx_rearmed_libretro.so"
+
+    addSystem "psx"
 }

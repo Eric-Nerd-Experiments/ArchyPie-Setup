@@ -26,21 +26,13 @@ function install_lr-opera() {
 }
 
 function configure_lr-opera() {
- 	local systems=(
-        '3do'
-		'3do-japan'     
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-			mkUserDir "${biosdir}/3do"
-			defaultRAConfig "${system}"
-        done
+        mkRomDir "3do"
+        mkUserDir "${biosdir}/3do"
+        defaultRAConfig "3do"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/opera_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 1 "${md_id}" "3do" "${md_inst}/opera_libretro.so"
+
+    addSystem "3do"
 }

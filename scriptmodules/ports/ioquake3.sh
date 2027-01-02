@@ -35,9 +35,9 @@ function sources_ioquake3() {
 }
 
 function build_ioquake3() {
-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-    cmake --build build --clean-first
-    md_ret_require="${md_build}/build/Release/ioquake3"
+    make clean
+    make COPYDIR="${md_inst}" USE_INTERNAL_LIBS=0 DEFAULT_BASEDIR="${romdir}/ports/quake3"
+    md_ret_require="${md_build}/build/release-linux-$(_arch_${md_id})/${md_id}.$(_arch_${md_id})"
 }
 
 function _arch_ioquake3() {
@@ -45,12 +45,7 @@ function _arch_ioquake3() {
 }
 
 function install_ioquake3() {
-    md_ret_files=(
-        "/build/Release/ioq3ded"
-        "/build/Release/ioquake3"
-        "/build/Release/renderer_opengl1.so"
-        "/build/Release/renderer_opengl2.so"
-    )
+    make COPYDIR="${md_inst}" USE_INTERNAL_LIBS=0 DEFAULT_BASEDIR="${romdir}/ports/quake3" copyfiles
 }
 
 function _add_games_ioquake3() {

@@ -45,15 +45,20 @@ function sources_dosbox-staging() {
 }
 
 function build_dosbox-staging() {
-    cmake  --preset=release-linux
-    cmake --build --preset=release-linux
+    local params=(
+        -Dbuildtype="release"
+        -Ddatadir="resources"
+        -Dtry_static_libs="iir,mt32emu"
+    )
 
-    md_ret_require="${md_build}/build/release-linux/dosbox"
+    meson setup -Dprefix="${md_inst}" "${params[@]}" build
+    meson compile -j"${__jobs}" -C build
+
+    md_ret_require="${md_build}/build/dosbox"
 }
 
 function install_dosbox-staging() {
-    cd "${md_build}/build/release-linux/"
-    cmake --install . --prefix "${md_inst}"
+    ninja -C build install
     md_ret_require="${md_inst}/bin/dosbox"
 }
 

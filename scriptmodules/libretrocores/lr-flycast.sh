@@ -66,8 +66,7 @@ function install_lr-flycast() {
 
 function configure_lr-flycast() {
     local systems=(
-        'dreamcast-hb'
-		'dreamcast-japan'
+        'arcade'
         'atomiswave'
         'dreamcast'
         'naomi'

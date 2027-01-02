@@ -30,12 +30,6 @@ function configure_lr-smsplus-gx() {
         'coleco'
         'gamegear'
         'mastersystem'
-		'gamegearh'
-        'mastersystemh'
-		'gamegear-hb'
-        'mastersystem-hb'
-		'gamegear-japan'
-        'markiii'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

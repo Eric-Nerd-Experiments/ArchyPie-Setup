@@ -26,21 +26,13 @@ function install_lr-handy() {
 }
 
 function configure_lr-handy() {
-	local systems=(
-        'atarilynx'
-        'atarilynxh'
-		'atarilynx-hb'
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-            defaultRAConfig "${system}"
-        done
+        mkRomDir "atarilynx"
+        mkUserDir "${biosdir}/atarilynx"
+        defaultRAConfig "atarilynx"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/handy_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 1 "${md_id}" "atarilynx" "${md_inst}/handy_libretro.so"
+
+    addSystem "atarilynx"
 }

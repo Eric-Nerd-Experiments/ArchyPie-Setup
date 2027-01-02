@@ -57,7 +57,6 @@ function configure_lr-fbneo() {
         "pcengine"
         "sg-1000"
         "zxspectrum"
-		"psx"
     )
 
     if [[ "${md_mode}" == "install" ]]; then

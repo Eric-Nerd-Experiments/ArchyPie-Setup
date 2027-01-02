@@ -1046,7 +1046,6 @@ function config_backend() {
     # if we are running under X then don't try and use a different backend
     [[ -n "$DISPLAY" || "$XINIT" -eq 1 ]] && return
     local name="$1"
-    local prefix
     # if we have a backends.conf file and with an entry for the current emulator name,
     # change the library path to load dispmanx sdl first
     if [[ -f "$BACKENDS_CONF" ]]; then
@@ -1072,9 +1071,6 @@ function config_backend() {
                 ;;
         esac
     fi
-    # export, so the variables reach every part of a command such as
-    # "pushd dir; ./emulator; popd", and not only the first one
-    [[ -n "$prefix" ]] && COMMAND="export $prefix; $COMMAND"
 }
 
 function retroarch_append_config() {

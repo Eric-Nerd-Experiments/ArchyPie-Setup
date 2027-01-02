@@ -31,24 +31,13 @@ function install_lr-vba-next() {
 }
 
 function configure_lr-vba-next() {
- 	local systems=(
-        'gba'
-		'gbah'
-        'gba-hb'
-		'gba-unl'
-		'gba-japan'
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-			mkUserDir "${biosdir}/gba"
-			defaultRAConfig "${system}"
-        done
+        mkRomDir "gba"
+        mkUserDir "${biosdir}/gba"
+        defaultRAConfig "gba"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/vba_next_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 0 "${md_id}" "gba" "${md_inst}/vba_next_libretro.so"
+
+    addSystem "gba"
 }

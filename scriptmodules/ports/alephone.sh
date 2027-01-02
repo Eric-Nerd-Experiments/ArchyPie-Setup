@@ -33,7 +33,6 @@ function depends_alephone() {
         'sdl2'
         'speex'
         'zziplib'
-		'asio'
     )
     getDepends "${depends[@]}"
 }

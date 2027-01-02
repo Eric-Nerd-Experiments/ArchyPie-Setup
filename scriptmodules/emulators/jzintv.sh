@@ -8,7 +8,7 @@ rp_module_id="jzintv"
 rp_module_desc="jzIntv: Mattel Electronics Intellivision Emulator"
 rp_module_help="ROM Extensions: .bin .int .rom\n\nCopy Intellivision ROMs To: ${romdir}/intellivision\n\nCopy BIOS Files:\n\nexec.bin\n\ngrom.bin\n\nTo: ${biosdir}/intellivision"
 rp_module_licence="GPL2 http://spatula-city.org/%7Eim14u2c/intv"
-rp_module_repo="file https://github.com/Eric-Nerd-Experiments/zips/raw/refs/heads/main/jzintv-20200712-src.zip"
+rp_module_repo="file ${__archive_url}/jzintv-20200712-src.zip"
 rp_module_section="opt"
 rp_module_flags=""
 
@@ -35,6 +35,9 @@ function sources_jzintv() {
     mv buildcfg/90-svn.mak buildcfg/90-svn.mak.txt
     echo "SVN_REV := $(echo ${md_repo_url} | grep -o -P '[\d]{8}')" > buildcfg/90-src_releasedate.mak
     sed -i.zip-dist "s/SVN Revision/Releasedate/" svn_revision.c
+
+    # 'aarch64' Does Not Include 'sys/io.h' But It's Not Needed So Remove
+    grep -rl "include.*sys/io.h" | xargs sed -i "/include.*sys\/io.h/d"
 
     # Remove Shipped Binaries & Libraries
     rm -rf ../bin
@@ -68,8 +71,6 @@ function install_jzintv() {
 function configure_jzintv() {
     if [[ "${md_mode}" == "install" ]]; then
         mkRomDir "intellivision"
-		mkRomDir "intellivisionh"
-		mkRomDir "intellivision-hb"
         mkUserDir "${biosdir}/intellivision"
     fi
 
@@ -82,11 +83,7 @@ function configure_jzintv() {
     )
 
     addEmulator 1 "${md_id}" "intellivision" "${md_inst}/bin/${md_id} ${params[*]} %ROM%"
-	addEmulator 1 "${md_id}" "intellivisionh" "${md_inst}/bin/${md_id} ${params[*]} %ROM%"
-	addEmulator 1 "${md_id}" "intellivision-hb" "${md_inst}/bin/${md_id} ${params[*]} %ROM%"
     addEmulator 0 "${md_id}-ecs" "intellivision" "${md_inst}/bin/${md_id} ${params[*]} --ecs=1 %ROM%"
 
     addSystem "intellivision"
-	addSystem "intellivisionh"
-	addSystem "intellivision-hb"
 }

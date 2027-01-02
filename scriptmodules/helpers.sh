@@ -1019,7 +1019,7 @@ function setESSystem() {
 ## @brief Creates a default retroarch.cfg for specified system in `$md_root_dir/$system/retroarch.cfg`.
 ## @details Additional default configuration values can be provided as parameters to the function - eg. "fps_show" "true"
 ## as two parameters would add a default entry of fps_show = "true" to the default configuration.
-## This function uses $md_conf_root as a base, so there is no need to use "ports/$system" for libretro ports.
+## This function uses ${md_conf_root} as a base, so there is no need to use "ports/$system" for libretro ports.
 function defaultRAConfig() {
     # don't do any config work on module removal
     [[ "$md_mode" == "remove" ]] && return

@@ -30,10 +30,6 @@ function configure_lr-mesen() {
     local systems=(
         'fds'
         'nes'
-		'famicom'
-        'nesh'
-		'nes-unl'
-		'nes-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

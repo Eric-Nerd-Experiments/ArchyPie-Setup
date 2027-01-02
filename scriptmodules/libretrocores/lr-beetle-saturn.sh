@@ -27,22 +27,13 @@ function install_lr-beetle-saturn() {
 }
 
 function configure_lr-beetle-saturn() {
- local systems=(
-        'saturn'
-        'saturn-japan'
-		'segastv'
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-			mkUserDir "${biosdir}/saturn"
-            defaultRAConfig "${system}"
-        done
+        mkRomDir "saturn"
+        mkUserDir "${biosdir}/saturn"
+        defaultRAConfig "saturn"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/mednafen_saturn_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 1 "${md_id}" "saturn" "${md_inst}/mednafen_saturn_libretro.so"
+
+    addSystem "saturn"
 }

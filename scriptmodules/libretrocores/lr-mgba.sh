@@ -17,19 +17,15 @@ function sources_lr-mgba() {
 }
 
 function build_lr-mgba() {
-    rm -fr build && mkdir build
-    cd build
-    cmake -S "$md_build" -DBUILD_LIBRETRO=ON -DCMAKE_BUILD_TYPE=Release -DLIBMGBA_ONLY=ON
-    make
-    md_ret_require="${md_build}/build/mgba_libretro.so"
+    make -f Makefile.libretro clean
+    make -f Makefile.libretro
+    md_ret_require="${md_build}/mgba_libretro.so"
 }
 
 function install_lr-mgba() {
     md_ret_files=(
-	    'CHANGES'
         'LICENSE'
-		'README.md'
-        'build/mgba_libretro.so'
+        'mgba_libretro.so'
     )
 }
 
@@ -38,15 +34,6 @@ function configure_lr-mgba() {
         'gb'
         'gba'
         'gbc'
-		'gb-japan'
-        'gba-japan'
-        'gbc-japan'
-		'gbh'
-        'gbah'
-        'gbch'
-		'gb-hb'
-        'gba-hb'
-        'gbc-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

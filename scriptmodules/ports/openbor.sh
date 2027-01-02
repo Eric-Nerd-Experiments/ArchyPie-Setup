@@ -40,14 +40,13 @@ function build_openbor() {
     cd "${md_build}/engine" || exit
     chmod u+x ./version.sh
     ./version.sh
-	cd ..
-   ./build-all.sh 4
+    ./build.sh 4
 
-    md_ret_require="${md_build}/build.lin.amd64/OpenBOR"
+    md_ret_require="${md_build}/engine/releases/LINUX/OpenBOR/OpenBOR"
 }
 
 function install_openbor() {
-    md_ret_files=('/build.lin.amd64/OpenBOR')
+    md_ret_files=('engine/releases/LINUX/OpenBOR/OpenBOR')
 }
 
 function configure_openbor() {

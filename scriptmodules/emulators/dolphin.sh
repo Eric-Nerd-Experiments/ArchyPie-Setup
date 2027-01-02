@@ -8,7 +8,7 @@ rp_module_id="dolphin"
 rp_module_desc="Dolphin: Nintendo Gamecube & Wii Emulator"
 rp_module_help="ROM Extensions: .gcm .iso .wbfs .ciso .gcz .rvz .wad .wbfs\n\nCopy Gamecube ROMs To: ${romdir}/gc\n\nCopy Wii ROMs To: ${romdir}/wii\n\nOPTIONAL: Copy BIOS File: IPL.bin To: ${biosdir}/gc/EUR, ${biosdir}/gc/JAP & ${biosdir}/gc/USA"
 rp_module_licence="GPL2 https://raw.githubusercontent.com/dolphin-emu/dolphin/master/COPYING"
-rp_module_repo="git https://github.com/dolphin-emu/dolphin"
+rp_module_repo="git https://github.com/dolphin-emu/dolphin 2407"
 rp_module_section="exp"
 rp_module_flags="!all x11 64bit"
 
@@ -33,7 +33,7 @@ function depends_dolphin() {
         'libxml2'
         'lz4'
         'lzo'
-        'mbedtls3'
+        'mbedtls2'
         'miniupnpc'
         'minizip-ng'
         'ninja'
@@ -54,6 +54,12 @@ function depends_dolphin() {
 
 function sources_dolphin() {
     gitPullOrClone
+
+    # Set Default Config Path(s)
+    applyPatch "${md_data}/01_set_default_config_path.patch"
+
+    # Fix MiniZip Name
+    sed -e "s|\"minizip>=4.0.4\"|\"minizip-ng>=4.0.4\"|g" -i "${md_build}/CMakeLists.txt"
 }
 
 function build_dolphin() {
@@ -61,7 +67,6 @@ function build_dolphin() {
     cmake . \
         -B"build" \
         -G"Ninja" \
-		-DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_C_COMPILER="clang" \
@@ -77,7 +82,6 @@ function build_dolphin() {
         -DUSE_DISCORD_PRESENCE="OFF" \
         -DUSE_SYSTEM_LIBMGBA="OFF" \
         -DUSE_SYSTEM_LIBS="ON" \
-		-DUSE_SYSTEM_MBEDTLS=OFF \
         -Wno-dev
     ninja -C build clean
     ninja -C build
@@ -94,10 +98,6 @@ function configure_dolphin() {
     local systems=(
         'gc'
         'wii'
-		'gc-japan'
-        'wii-japan'
-		'gc-hb'
-        'wii-hb'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

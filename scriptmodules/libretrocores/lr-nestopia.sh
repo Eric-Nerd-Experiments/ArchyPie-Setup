@@ -31,10 +31,6 @@ function configure_lr-nestopia() {
     local systems=(
         'fds'
         'nes'
-		'nesh'
-		'nes-unl'
-		'nes-hb'
-		'famicom'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

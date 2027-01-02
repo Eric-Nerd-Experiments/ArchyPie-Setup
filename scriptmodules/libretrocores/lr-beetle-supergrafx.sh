@@ -30,8 +30,6 @@ function configure_lr-beetle-supergrafx() {
         'pce-cd'
         'pcengine'
         'supergrafx'
-		'tg-16'
-		'tg-cd'
     )
 
     if [[ "${md_mode}" == "install" ]]; then

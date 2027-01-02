@@ -26,21 +26,12 @@ function install_lr-stella() {
 }
 
 function configure_lr-stella() {
-	local systems=(
-        'atari2600'
-		'atari2600h'
-        'atari2600-hb'
-    )
-
     if [[ "${md_mode}" == "install" ]]; then
-        for system in "${systems[@]}"; do
-            mkRomDir "${system}"
-			defaultRAConfig "${system}"
-        done
+        mkRomDir "atari2600"
+        defaultRAConfig "atari2600"
     fi
 
-    for system in "${systems[@]}"; do
-        addEmulator 1 "${md_id}" "${system}" "${md_inst}/stella_libretro.so"
-        addSystem "${system}"
-    done
+    addEmulator 1 "${md_id}" "atari2600" "${md_inst}/stella_libretro.so"
+
+    addSystem "atari2600"
 }

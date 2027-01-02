@@ -15,14 +15,41 @@ rp_module_flags=""
 function depends_mutsu() {
     local depends=(
         'cmake'
+        'gcc12'
         'ninja'
         'sdl2'
     )
     getDepends "${depends[@]}"
 }
 
-function install_bin_mutsu() {
-aura -A --noconfirm mutsu-git
+function sources_mutsu() {
+    gitPullOrClone
+
+    sources_tsugaru
+
+    # Set Location Of External Dependencies
+    sed -e "s|TOWNSEMU|tsugaru|g" -i "${md_build}/src/CMakeLists.txt"
+}
+
+function build_mutsu() {
+    cmake . \
+        -B"build" \
+        -G"Ninja" \
+        -S"src" \
+        -DCMAKE_BUILD_RPATH_USE_ORIGIN="ON" \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="${md_inst}" \
+        -DCMAKE_C_COMPILER="gcc-12" \
+        -DCMAKE_CXX_COMPILER="g++-12" \
+        -Wno-dev
+    ninja -C build clean
+    ninja -C build
+
+    md_ret_require=("build/main_cui/Mutsu_CUI")
+}
+
+function install_mutsu() {
+    md_ret_files=('build/main_cui/Mutsu_CUI')
 }
 
 function configure_mutsu() {
@@ -31,10 +58,8 @@ function configure_mutsu() {
         mkUserDir "${biosdir}/fm7"
     fi
 
-    addEmulator 0 "${md_id}" "fm7" "/usr/bin/mutsu_cui ${biosdir}/fm7 -FULLSCREEN -FD0 %ROM%"
-    addEmulator 0 "${md_id}-tape" "fm7" "/usr/bin/mutsu_cui ${biosdir}/fm7 -FULLSCREEN -AUTOSTARTTAPE -TAPE %ROM%"
-	addEmulator 1 "${md_id}-GUI" "fm7" "/usr/bin/mutsu_gui ${biosdir}/fm7 -FULLSCREEN -FD0 %ROM%"
-    addEmulator 0 "${md_id}-tape-GUI" "fm7" "/usr/bin/mutsu_gui ${biosdir}/fm7 -FULLSCREEN -AUTOSTARTTAPE -TAPE %ROM%"
+    addEmulator 1 "${md_id}" "fm7" "${md_inst}/Mutsu_CUI ${biosdir}/fm7 -FULLSCREEN -FD0 %ROM%"
+    addEmulator 0 "${md_id}-tape" "fm7" "${md_inst}/Mutsu_CUI ${biosdir}/fm7 -FULLSCREEN -AUTOSTARTTAPE -TAPE %ROM%"
 
     addSystem "fm7"
 }

@@ -17,25 +17,25 @@ function depends_samba() {
 }
 
 function remove_share_samba() {
-    local name="$1"
-    [[ -z "$name" || ! -f /etc/samba/smb.conf ]] && return
-    sed -i "/^\[$name\]/,/^force user/d" /etc/samba/smb.conf
+    local name="${1}"
+    [[ -z "${name}" || ! -f /etc/samba/smb.conf ]] && return
+    sed -i "/^\[${name}\]/,/^force user/d" /etc/samba/smb.conf
 }
 
 function add_share_samba() {
-    local name="$1"
-    local path="$2"
-    [[ -z "$name" || -z "$path" ]] && return
-    remove_share_samba "$name"
+    local name="${1}"
+    local path="${2}"
+    [[ -z "${name}" || -z "${path}" ]] && return
+    remove_share_samba "${name}"
     cat >>/etc/samba/smb.conf <<_EOF_
-[$1]
-comment = $name
-path = "$path"
+[${1}]
+comment = "${name}"
+path = "${path}"
 writeable = yes
 guest ok = yes
 create mask = 0644
 directory mask = 0755
-force user = $__user
+force user = "${__user}"
 _EOF_
 }
 
@@ -44,12 +44,12 @@ function restart_samba() {
 }
 
 function install_shares_samba() {
-    cp /etc/samba/smb.conf /etc/samba/smb.conf.bak
-    add_share_samba "roms" "$romdir"
-    add_share_samba "bios" "$home/ArchyPie/BIOS"
-    add_share_samba "configs" "$configdir"
+    [[ -f /etc/samba/smb.conf ]] && cp /etc/samba/smb.conf /etc/samba/smb.conf.bak
+    add_share_samba "roms" "${romdir}"
+    add_share_samba "bios" "${home}/ArchyPie/BIOS"
+    add_share_samba "configs" "${configdir}"
     # Will Be Added In The Future
-    # isPlatform "rpi" && add_share_samba "splashscreens" "$datadir/splashscreens"
+    # isPlatform "rpi" && add_share_samba "splashscreens" "${datadir}/splashscreens"
     restart_samba
 }
 
@@ -62,13 +62,14 @@ function remove_shares_samba() {
     # isPlatform "rpi" && names+=('splashscreens')
 
     for name in "${names[@]}"; do
-        remove_share_samba "$name"
+        remove_share_samba "${name}"
+    done
     restart_samba
 }
 
 function gui_samba() {
     while true; do
-        local cmd=(dialog --backtitle "$__backtitle" --menu "Choose An Option" 22 76 16)
+        local cmd=(dialog --backtitle "${__backtitle}" --menu "Choose An Option" 22 76 16)
         local options=(
             1 "Install ArchyPie Samba Shares"
             2 "Remove ArchyPie Samba Shares"
@@ -76,27 +77,28 @@ function gui_samba() {
             4 "Restart Samba Service"
             5 "Remove Samba & Configuration"
         )
-        local choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-        if [[ -n "$choice" ]]; then
-            case "$choice" in
+        local choice
+        choice=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
+        if [[ -n "${choice}" ]]; then
+            case "${choice}" in
                 1)
-                    rp_callModule "$md_id" depends
-                    rp_callModule "$md_id" install_shares
-                    printMsgs "dialog" "Installed and enabled shares"
+                    rp_callModule "${md_id}" depends
+                    rp_callModule "${md_id}" install_shares
+                    printMsgs "dialog" "Installed & Enabled Shares"
                     ;;
                 2)
-                    rp_callModule "$md_id" remove_shares
-                    printMsgs "dialog" "Removed shares"
+                    rp_callModule "${md_id}" remove_shares
+                    printMsgs "dialog" "Removed Shares"
                     ;;
                 3)
                     editFile /etc/samba/smb.conf
                     ;;
                 4)
-                    rp_callModule "$md_id" restart
+                    rp_callModule "${md_id}" restart
                     ;;
                 5)
-                    rp_callModule "$md_id" depends remove
-                    printMsgs "dialog" "Removed Samba service"
+                    rp_callModule "${md_id}" depends remove
+                    printMsgs "dialog" "Removed Samba Service"
                     ;;
             esac
         else

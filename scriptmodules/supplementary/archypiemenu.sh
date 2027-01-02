@@ -27,7 +27,7 @@ function _update_hook_archypiemenu() {
 function depends_archypiemenu() {
     local depends=(
         'mc'
-        '7zip'
+        'p7zip'
     )
     getDepends "${depends[@]}"
 }

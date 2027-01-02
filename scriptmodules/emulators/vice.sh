@@ -22,7 +22,7 @@ function depends_vice() {
         'dos2unix'
         'ffmpeg4.4'
         'flac'
-        'libjpeg-turbo'
+        'libjpeg'
         'libpcap'
         'libpng'
         'libvorbis'
@@ -72,7 +72,9 @@ function build_vice() {
 }
 
 function install_vice() {
+    cd "${md_build}/${md_id}"
     make install
+    md_ret_require="${md_build}/${md_id}/bin/x64"
 }
 
 function configure_vice() {
